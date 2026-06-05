@@ -1,0 +1,36 @@
+name: Publish release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read manifest version
+        id: version
+        run: |
+          VERSION="$(node -e "console.log(require('./manifest.json').version)")"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: tab-home ${{ steps.version.outputs.tag }}
+          body_path: RELEASE_NOTES_v${{ steps.version.outputs.version }}.md
+          files: |
+            dist/tab-home-v${{ steps.version.outputs.version }}-chrome-edge.zip
+            dist/tab-home-v${{ steps.version.outputs.version }}-firefox.zip
+          make_latest: true
