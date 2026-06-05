@@ -1724,7 +1724,13 @@ function renderCategoryOverrideSelect(hostname) {
       .map(c => `<option value="${c.key}"${current === c.key ? ' selected' : ''}>${t(c.labelKey)}</option>`),
     `<option value="other"${current === 'other' ? ' selected' : ''}>${t('categoryOther')}</option>`,
   ].join('');
-  return `<select class="chip-category-select" data-tab-host="${hostname.replace(/"/g, '&quot;')}" title="${t('categoryOverrideTip')}" aria-label="${t('categoryOverrideTip')}">${options}</select>`;
+  const safeHost = hostname.replace(/"/g, '&quot;');
+  return `<select class="chip-category-select" data-tab-host="${safeHost}" title="${t('categoryOverrideTip')}" aria-label="${t('categoryOverrideTip')}">${options}</select>`;
+}
+
+function escapeCssValue(value) {
+  if (globalThis.CSS && typeof globalThis.CSS.escape === 'function') return globalThis.CSS.escape(value);
+  return String(value).replace(/["\\]/g, '\\$&');
 }
 
 function categoryLabelByKey(key) {
@@ -3183,12 +3189,23 @@ async function stageCustomLogoFromBlob(blob) {
 // ---- Logo file picker — read as base64 data URL, show in preview ----
 document.addEventListener('change', (e) => {
   if (e.target.classList && e.target.classList.contains('chip-category-select')) {
+    e.stopPropagation();
     const hostname = e.target.dataset.tabHost;
     if (!hostname) return;
     const categoryKey = e.target.value;
     if (categoryKey) categoryOverrides[hostname] = categoryKey;
     else delete categoryOverrides[hostname];
-    saveCategoryOverrides().then(() => renderDashboard());
+    const changedSelect = e.target;
+    changedSelect.classList.add('is-saving');
+    document
+      .querySelectorAll(`.chip-category-select[data-tab-host="${escapeCssValue(hostname)}"]`)
+      .forEach(select => { select.value = categoryKey; });
+    saveCategoryOverrides().then(() => {
+      setTimeout(() => {
+        if (changedSelect && changedSelect.classList) changedSelect.classList.remove('is-saving');
+        renderDashboard();
+      }, 180);
+    });
     return;
   }
 
@@ -3408,6 +3425,10 @@ function scheduleLiveRerender() {
   if (_rerenderTimer) clearTimeout(_rerenderTimer);
   _rerenderTimer = setTimeout(() => {
     _rerenderTimer = null;
+    if (document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('chip-category-select')) {
+      scheduleLiveRerender();
+      return;
+    }
     renderDashboard();
   }, 150);
 }

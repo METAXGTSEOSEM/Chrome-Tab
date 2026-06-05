@@ -750,7 +750,9 @@ header {
     transform: translateX(5px);
 }
 
-.page-chip:hover .chip-actions {
+.page-chip:hover .chip-actions,
+.page-chip:focus-within .chip-actions,
+.chip-actions:focus-within {
     opacity: 1;
     transform: translateX(0);
 }
@@ -800,7 +802,8 @@ header {
 }
 
 .chip-category-select:hover,
-.chip-category-select:focus {
+.chip-category-select:focus,
+.chip-category-select.is-saving {
     color: var(--ink);
     border-color: var(--accent-amber);
     background: rgba(20, 25, 35, 0.96);
