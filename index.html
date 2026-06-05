@@ -40,6 +40,7 @@
         </div>
         <button class="tab-cleanup-btn" data-action="close-tabout-dupes">Keep one</button>
       </div>
+      <button class="config-toggle" id="configToggle" data-action="open-category-settings" title="Import/export">Import/export</button>
       <!-- Theme toggle (sun/moon) — flips between light and dark -->
       <button class="theme-toggle" id="themeToggle" data-action="toggle-theme" title="Toggle theme"></button>
       <!-- Language toggle — shows the OTHER language; click to switch -->
@@ -93,6 +94,13 @@
         <div class="section-header">
           <h2 id="openTabsSectionTitle">Right now</h2>
           <div class="section-line"></div>
+          <div class="view-toggle" id="openTabsViewToggle" role="group" aria-label="Open tabs view">
+            <button type="button" class="view-toggle-btn active" data-action="set-tabs-view" data-view-mode="category" id="categoryViewBtn">Category</button>
+            <button type="button" class="view-toggle-btn" data-action="set-tabs-view" data-view-mode="domain" id="domainViewBtn">Domain</button>
+          </div>
+          <div class="tabs-search">
+            <input type="search" id="openTabsSearchInput" class="tabs-search-input" placeholder="Search tabs" autocomplete="off" spellcheck="false">
+          </div>
           <div class="section-count" id="openTabsSectionCount"></div>
           <!-- "Close all N tabs" lives at the right edge of the header -->
           <div class="section-action" id="openTabsSectionAction"></div>
@@ -151,6 +159,27 @@
       </div>
     </div>
   </form>
+</div>
+
+<!-- ================================================================
+     CATEGORY SETTINGS MODAL
+     ================================================================ -->
+<div class="category-settings-modal" id="categorySettingsModal" style="display:none">
+  <div class="category-settings-card">
+    <div class="category-settings-head">
+      <h3 id="categorySettingsTitle">Category settings</h3>
+      <button type="button" class="category-settings-close" data-action="close-category-settings" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+    <div class="category-settings-list" id="categorySettingsList"></div>
+    <div class="category-settings-actions">
+      <button type="button" class="category-settings-export" data-action="export-config" id="categorySettingsExport">Export config</button>
+      <button type="button" class="category-settings-import" data-action="trigger-import-config" id="categorySettingsImport">Import config</button>
+      <button type="button" class="category-settings-clear" data-action="clear-category-overrides" id="categorySettingsClear">Clear all</button>
+      <input type="file" id="configImportInput" accept="application/json,.json" hidden>
+    </div>
+  </div>
 </div>
 
 <!-- ================================================================

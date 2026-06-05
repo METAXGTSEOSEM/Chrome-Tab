@@ -43,6 +43,41 @@ const STRINGS = {
     nTabsCount: (n) => `${n} tab${n !== 1 ? 's' : ''}`,
     homepages: 'Homepages',
     nDomains: (n) => `${n} domain${n !== 1 ? 's' : ''}`,
+    nCategories: (n) => `${n} categor${n !== 1 ? 'ies' : 'y'}`,
+    categoryView: 'Category',
+    domainView: 'Domain',
+    categoryAi: 'AI Tools',
+    categoryDev: 'Development',
+    categoryDocs: 'Docs & Work',
+    categorySearch: 'Search & Research',
+    categorySocial: 'Social',
+    categoryMedia: 'Video & Media',
+    categoryCommerce: 'Shopping',
+    categoryFinance: 'Finance',
+    categoryLocal: 'Local Files',
+    categoryOther: 'Other',
+    searchTabsPlaceholder: 'Search tabs',
+    noMatchingTabsTitle: 'No matching tabs',
+    noMatchingTabsSubtitle: 'Try another title, domain, or URL.',
+    collapseGroup: 'Collapse group',
+    expandGroup: 'Expand group',
+    categoryAuto: 'Auto',
+    categoryOverrideTip: 'Set category',
+    inboxZeroTitle: 'Inbox zero, but for tabs.',
+    inboxZeroSubtitle: "You're free.",
+    categorySettings: 'Category settings',
+    categorySettingsTitle: 'Category settings',
+    categorySettingsEmpty: 'No manual category rules yet.',
+    clearCategoryOverrides: 'Clear all',
+    resetToAuto: 'Auto',
+    confirmClearCategoryOverrides: 'Clear all manual category rules?',
+    exportConfig: 'Export config',
+    importConfig: 'Import config',
+    importExport: 'Import/export',
+    importConfigConfirm: 'Import this config and replace current extension settings?',
+    importConfigSuccess: 'Config imported',
+    importConfigInvalid: 'Invalid config file',
+    exportConfigSuccess: 'Config exported',
     nTabsOpen: (n) => `${n} tab${n !== 1 ? 's' : ''} open`,
     dupeBadge: (n) => `duplicate x ${n}`,
     closeAllN: (n) => `Close all ${n} tab${n !== 1 ? 's' : ''}`,
@@ -78,6 +113,41 @@ const STRINGS = {
     nTabsCount: (n) => `${n} 个标签`,
     homepages: '主页',
     nDomains: (n) => `${n} 个域名`,
+    nCategories: (n) => `${n} 个分类`,
+    categoryView: '分类',
+    domainView: '域名',
+    categoryAi: 'AI 工具',
+    categoryDev: '开发',
+    categoryDocs: '文档与工作',
+    categorySearch: '搜索与研究',
+    categorySocial: '社交',
+    categoryMedia: '视频与媒体',
+    categoryCommerce: '购物',
+    categoryFinance: '金融',
+    categoryLocal: '本地文件',
+    categoryOther: '其他',
+    searchTabsPlaceholder: '搜索标签',
+    noMatchingTabsTitle: '没有匹配的标签',
+    noMatchingTabsSubtitle: '试试其他标题、域名或 URL。',
+    collapseGroup: '折叠分组',
+    expandGroup: '展开分组',
+    categoryAuto: '自动',
+    categoryOverrideTip: '设置分类',
+    inboxZeroTitle: '标签页清空了',
+    inboxZeroSubtitle: '现在很干净。',
+    categorySettings: '分类设置',
+    categorySettingsTitle: '分类设置',
+    categorySettingsEmpty: '还没有手动分类规则。',
+    clearCategoryOverrides: '清空全部',
+    resetToAuto: '恢复自动',
+    confirmClearCategoryOverrides: '确定清空全部手动分类规则吗？',
+    exportConfig: '导出配置',
+    importConfig: '导入配置',
+    importExport: '导入/导出',
+    importConfigConfirm: '导入此配置并替换当前扩展设置吗？',
+    importConfigSuccess: '配置已导入',
+    importConfigInvalid: '配置文件无效',
+    exportConfigSuccess: '配置已导出',
     nTabsOpen: (n) => `已打开 ${n} 个`,
     dupeBadge: (n) => `重复 x ${n}`,
     closeAllN: (n) => `关闭全部 ${n} 个`,
@@ -102,6 +172,441 @@ const STRINGS = {
   },
 };
 
+Object.assign(STRINGS, {
+  es: {
+    favorites: 'Favoritos',
+    add: 'Añadir', save: 'Guardar', cancel: 'Cancelar', confirmOk: 'Confirmar',
+    uploadLogo: 'Subir icono (o pegar imagen)', reset: 'Restablecer', auto: 'Automático',
+    urlLabel: 'URL', titleLabel: 'Título',
+    titlePlaceholder: 'Título (opcional)',
+    favoritesEmpty: 'Aún no hay favoritos. Haz clic en + para añadir una URL, o marca una pestaña a la derecha.',
+    addAFavorite: 'Añadir favorito',
+    edit: 'Editar', remove: 'Eliminar', moreActions: 'Más',
+    rightNow: 'Ahora', openTabs: 'Pestañas abiertas', pinned: 'Fijadas',
+    nTabsCount: (n) => `${n} pestaña${n !== 1 ? 's' : ''}`,
+    homepages: 'Páginas de inicio',
+    nDomains: (n) => `${n} dominio${n !== 1 ? 's' : ''}`,
+    nCategories: (n) => `${n} categoría${n !== 1 ? 's' : ''}`,
+    categoryView: 'Categoría',
+    domainView: 'Dominio',
+    categoryAi: 'Herramientas IA',
+    categoryDev: 'Desarrollo',
+    categoryDocs: 'Docs y trabajo',
+    categorySearch: 'Búsqueda e investigación',
+    categorySocial: 'Social',
+    categoryMedia: 'Vídeo y medios',
+    categoryCommerce: 'Compras',
+    categoryFinance: 'Finanzas',
+    categoryLocal: 'Archivos locales',
+    categoryOther: 'Otros',
+    searchTabsPlaceholder: 'Buscar pestañas',
+    noMatchingTabsTitle: 'No hay pestañas coincidentes',
+    noMatchingTabsSubtitle: 'Prueba otro título, dominio o URL.',
+    collapseGroup: 'Contraer grupo',
+    expandGroup: 'Expandir grupo',
+    categoryAuto: 'Automático',
+    categoryOverrideTip: 'Asignar categoría',
+    inboxZeroTitle: 'Cero pestañas pendientes.',
+    inboxZeroSubtitle: 'Todo limpio.',
+    categorySettings: 'Ajustes de categorías',
+    categorySettingsTitle: 'Ajustes de categorías',
+    categorySettingsEmpty: 'Aún no hay reglas manuales.',
+    clearCategoryOverrides: 'Borrar todo',
+    resetToAuto: 'Automático',
+    confirmClearCategoryOverrides: '¿Borrar todas las reglas manuales?',
+    exportConfig: 'Exportar configuración',
+    importConfig: 'Importar configuración',
+    importExport: 'Importar/exportar',
+    importConfigConfirm: '¿Importar esta configuración y reemplazar los ajustes actuales?',
+    importConfigSuccess: 'Configuración importada',
+    importConfigInvalid: 'Archivo de configuración no válido',
+    exportConfigSuccess: 'Configuración exportada',
+    nTabsOpen: (n) => `${n} pestaña${n !== 1 ? 's' : ''} abierta${n !== 1 ? 's' : ''}`,
+    dupeBadge: (n) => `duplicada x ${n}`,
+    closeAllN: (n) => `Cerrar ${n} pestaña${n !== 1 ? 's' : ''}`,
+    closeDupes: 'Cerrar duplicadas',
+    plusN: (n) => `+${n} más`,
+    statTabs: 'Pestañas abiertas',
+    addToFav: 'Añadir a favoritos', removeFromFav: 'Quitar de favoritos',
+    pinTip: 'Fijar pestaña', unpinTip: 'Desfijar pestaña',
+    closeThisTab: 'Cerrar esta pestaña',
+    nWolfyTabsOpen: 'pestañas de tab-home abiertas', keepOne: 'Conservar una',
+    addedToFavorites: 'Añadido a favoritos', removedFromFavorites: 'Quitado de favoritos',
+    confirmRemoveFav: '¿Quitar de favoritos?',
+    alreadyAdded: 'Ya está en favoritos',
+    saveFailed: 'Error al guardar (el almacenamiento puede estar lleno)',
+    favoriteUpdated: 'Favorito actualizado', tabClosed: 'Pestaña cerrada',
+    allTabsClosed: 'Todas las pestañas cerradas. Nuevo comienzo.',
+    closedExtras: 'Pestañas tab-home duplicadas cerradas',
+    closedDupes: 'Pestañas duplicadas cerradas',
+    closedNFromX: (n, name) => `Cerradas ${n} pestaña${n !== 1 ? 's' : ''} de ${name}`,
+    tabs: 'pestañas',
+    langToggle: 'ES',
+  },
+  ko: {
+    favorites: '즐겨찾기',
+    add: '추가', save: '저장', cancel: '취소', confirmOk: '확인',
+    uploadLogo: '아이콘 업로드(또는 이미지 붙여넣기)', reset: '초기화', auto: '자동',
+    urlLabel: 'URL', titleLabel: '제목',
+    titlePlaceholder: '제목(선택)',
+    favoritesEmpty: '아직 즐겨찾기가 없습니다. +를 눌러 URL을 추가하거나 오른쪽 탭에 별표를 누르세요.',
+    addAFavorite: '즐겨찾기 추가',
+    edit: '편집', remove: '삭제', moreActions: '더보기',
+    rightNow: '지금', openTabs: '열린 탭', pinned: '고정됨',
+    nTabsCount: (n) => `${n}개 탭`,
+    homepages: '홈페이지',
+    nDomains: (n) => `${n}개 도메인`,
+    nCategories: (n) => `${n}개 분류`,
+    categoryView: '분류',
+    domainView: '도메인',
+    categoryAi: 'AI 도구',
+    categoryDev: '개발',
+    categoryDocs: '문서 및 업무',
+    categorySearch: '검색 및 리서치',
+    categorySocial: '소셜',
+    categoryMedia: '비디오 및 미디어',
+    categoryCommerce: '쇼핑',
+    categoryFinance: '금융',
+    categoryLocal: '로컬 파일',
+    categoryOther: '기타',
+    searchTabsPlaceholder: '탭 검색',
+    noMatchingTabsTitle: '일치하는 탭 없음',
+    noMatchingTabsSubtitle: '다른 제목, 도메인 또는 URL을 시도하세요.',
+    collapseGroup: '그룹 접기',
+    expandGroup: '그룹 펼치기',
+    categoryAuto: '자동',
+    categoryOverrideTip: '분류 설정',
+    inboxZeroTitle: '탭 정리 완료',
+    inboxZeroSubtitle: '깔끔합니다.',
+    categorySettings: '분류 설정',
+    categorySettingsTitle: '분류 설정',
+    categorySettingsEmpty: '아직 수동 분류 규칙이 없습니다.',
+    clearCategoryOverrides: '전체 지우기',
+    resetToAuto: '자동',
+    confirmClearCategoryOverrides: '모든 수동 분류 규칙을 지울까요?',
+    exportConfig: '설정 내보내기',
+    importConfig: '설정 가져오기',
+    importExport: '가져오기/내보내기',
+    importConfigConfirm: '이 설정을 가져와 현재 확장 설정을 바꿀까요?',
+    importConfigSuccess: '설정을 가져왔습니다',
+    importConfigInvalid: '잘못된 설정 파일',
+    exportConfigSuccess: '설정을 내보냈습니다',
+    nTabsOpen: (n) => `${n}개 탭 열림`,
+    dupeBadge: (n) => `중복 x ${n}`,
+    closeAllN: (n) => `${n}개 탭 모두 닫기`,
+    closeDupes: '중복 닫기',
+    plusN: (n) => `+${n}개 더`,
+    statTabs: '열린 탭',
+    addToFav: '즐겨찾기에 추가', removeFromFav: '즐겨찾기에서 제거',
+    pinTip: '탭 고정', unpinTip: '고정 해제',
+    closeThisTab: '이 탭 닫기',
+    nWolfyTabsOpen: '개의 tab-home 탭 열림', keepOne: '하나만 남기기',
+    addedToFavorites: '즐겨찾기에 추가됨', removedFromFavorites: '즐겨찾기에서 제거됨',
+    confirmRemoveFav: '즐겨찾기에서 제거할까요?',
+    alreadyAdded: '이미 즐겨찾기에 있습니다',
+    saveFailed: '저장 실패(저장공간이 가득 찼을 수 있음)',
+    favoriteUpdated: '즐겨찾기 업데이트됨', tabClosed: '탭 닫힘',
+    allTabsClosed: '모든 탭을 닫았습니다. 새로 시작합니다.',
+    closedExtras: '중복 tab-home 탭을 닫았습니다',
+    closedDupes: '중복 탭을 닫았습니다',
+    closedNFromX: (n, name) => `${name}에서 ${n}개 탭 닫음`,
+    tabs: '탭',
+    langToggle: 'KO',
+  },
+  ja: {
+    favorites: 'お気に入り',
+    add: '追加', save: '保存', cancel: 'キャンセル', confirmOk: '確認',
+    uploadLogo: 'アイコンをアップロード（または画像を貼り付け）', reset: 'リセット', auto: '自動',
+    urlLabel: 'URL', titleLabel: 'タイトル',
+    titlePlaceholder: 'タイトル（任意）',
+    favoritesEmpty: 'まだお気に入りはありません。+ で URL を追加するか、右側のタブに星を付けてください。',
+    addAFavorite: 'お気に入りを追加',
+    edit: '編集', remove: '削除', moreActions: 'その他',
+    rightNow: '現在', openTabs: '開いているタブ', pinned: '固定済み',
+    nTabsCount: (n) => `${n} 個のタブ`,
+    homepages: 'ホームページ',
+    nDomains: (n) => `${n} 個のドメイン`,
+    nCategories: (n) => `${n} 個の分類`,
+    categoryView: '分類',
+    domainView: 'ドメイン',
+    categoryAi: 'AI ツール',
+    categoryDev: '開発',
+    categoryDocs: 'ドキュメントと仕事',
+    categorySearch: '検索と調査',
+    categorySocial: 'ソーシャル',
+    categoryMedia: '動画とメディア',
+    categoryCommerce: 'ショッピング',
+    categoryFinance: '金融',
+    categoryLocal: 'ローカルファイル',
+    categoryOther: 'その他',
+    searchTabsPlaceholder: 'タブを検索',
+    noMatchingTabsTitle: '一致するタブがありません',
+    noMatchingTabsSubtitle: '別のタイトル、ドメイン、URL を試してください。',
+    collapseGroup: 'グループを折りたたむ',
+    expandGroup: 'グループを展開',
+    categoryAuto: '自動',
+    categoryOverrideTip: '分類を設定',
+    inboxZeroTitle: 'タブが空になりました',
+    inboxZeroSubtitle: 'すっきりしました。',
+    categorySettings: '分類設定',
+    categorySettingsTitle: '分類設定',
+    categorySettingsEmpty: '手動分類ルールはまだありません。',
+    clearCategoryOverrides: 'すべてクリア',
+    resetToAuto: '自動',
+    confirmClearCategoryOverrides: 'すべての手動分類ルールをクリアしますか？',
+    exportConfig: '設定をエクスポート',
+    importConfig: '設定をインポート',
+    importExport: 'インポート/エクスポート',
+    importConfigConfirm: 'この設定をインポートして現在の拡張設定を置き換えますか？',
+    importConfigSuccess: '設定をインポートしました',
+    importConfigInvalid: '設定ファイルが無効です',
+    exportConfigSuccess: '設定をエクスポートしました',
+    nTabsOpen: (n) => `${n} 個のタブを開いています`,
+    dupeBadge: (n) => `重複 x ${n}`,
+    closeAllN: (n) => `${n} 個のタブを閉じる`,
+    closeDupes: '重複を閉じる',
+    plusN: (n) => `+${n} 件`,
+    statTabs: '開いているタブ',
+    addToFav: 'お気に入りに追加', removeFromFav: 'お気に入りから削除',
+    pinTip: 'タブを固定', unpinTip: '固定を解除',
+    closeThisTab: 'このタブを閉じる',
+    nWolfyTabsOpen: '個の tab-home タブが開いています', keepOne: '1つだけ残す',
+    addedToFavorites: 'お気に入りに追加しました', removedFromFavorites: 'お気に入りから削除しました',
+    confirmRemoveFav: 'お気に入りから削除しますか？',
+    alreadyAdded: 'すでにお気に入りです',
+    saveFailed: '保存に失敗しました（容量不足の可能性）',
+    favoriteUpdated: 'お気に入りを更新しました', tabClosed: 'タブを閉じました',
+    allTabsClosed: 'すべてのタブを閉じました。新しく始めましょう。',
+    closedExtras: '重複した tab-home タブを閉じました',
+    closedDupes: '重複タブを閉じました',
+    closedNFromX: (n, name) => `${name} から ${n} 個のタブを閉じました`,
+    tabs: 'タブ',
+    langToggle: 'JA',
+  },
+  ru: {
+    favorites: 'Избранное',
+    add: 'Добавить', save: 'Сохранить', cancel: 'Отмена', confirmOk: 'Подтвердить',
+    uploadLogo: 'Загрузить иконку (или вставить изображение)', reset: 'Сброс', auto: 'Авто',
+    urlLabel: 'URL', titleLabel: 'Название',
+    titlePlaceholder: 'Название (необязательно)',
+    favoritesEmpty: 'Избранного пока нет. Нажмите +, чтобы добавить URL, или отметьте вкладку справа.',
+    addAFavorite: 'Добавить в избранное',
+    edit: 'Изменить', remove: 'Удалить', moreActions: 'Еще',
+    rightNow: 'Сейчас', openTabs: 'Открытые вкладки', pinned: 'Закрепленные',
+    nTabsCount: (n) => `${n} вклад.`,
+    homepages: 'Домашние страницы',
+    nDomains: (n) => `${n} домен.`,
+    nCategories: (n) => `${n} катег.`,
+    categoryView: 'Категория',
+    domainView: 'Домен',
+    categoryAi: 'AI-инструменты',
+    categoryDev: 'Разработка',
+    categoryDocs: 'Документы и работа',
+    categorySearch: 'Поиск и исследование',
+    categorySocial: 'Соцсети',
+    categoryMedia: 'Видео и медиа',
+    categoryCommerce: 'Покупки',
+    categoryFinance: 'Финансы',
+    categoryLocal: 'Локальные файлы',
+    categoryOther: 'Другое',
+    searchTabsPlaceholder: 'Искать вкладки',
+    noMatchingTabsTitle: 'Нет подходящих вкладок',
+    noMatchingTabsSubtitle: 'Попробуйте другой заголовок, домен или URL.',
+    collapseGroup: 'Свернуть группу',
+    expandGroup: 'Развернуть группу',
+    categoryAuto: 'Авто',
+    categoryOverrideTip: 'Задать категорию',
+    inboxZeroTitle: 'Вкладки очищены',
+    inboxZeroSubtitle: 'Теперь чисто.',
+    categorySettings: 'Настройки категорий',
+    categorySettingsTitle: 'Настройки категорий',
+    categorySettingsEmpty: 'Ручных правил пока нет.',
+    clearCategoryOverrides: 'Очистить все',
+    resetToAuto: 'Авто',
+    confirmClearCategoryOverrides: 'Очистить все ручные правила категорий?',
+    exportConfig: 'Экспорт настроек',
+    importConfig: 'Импорт настроек',
+    importExport: 'Импорт/экспорт',
+    importConfigConfirm: 'Импортировать эту конфигурацию и заменить текущие настройки расширения?',
+    importConfigSuccess: 'Настройки импортированы',
+    importConfigInvalid: 'Недопустимый файл настроек',
+    exportConfigSuccess: 'Настройки экспортированы',
+    nTabsOpen: (n) => `${n} вклад. открыто`,
+    dupeBadge: (n) => `дубликат x ${n}`,
+    closeAllN: (n) => `Закрыть ${n} вклад.`,
+    closeDupes: 'Закрыть дубликаты',
+    plusN: (n) => `+${n} еще`,
+    statTabs: 'Открытые вкладки',
+    addToFav: 'Добавить в избранное', removeFromFav: 'Убрать из избранного',
+    pinTip: 'Закрепить вкладку', unpinTip: 'Открепить вкладку',
+    closeThisTab: 'Закрыть эту вкладку',
+    nWolfyTabsOpen: 'вклад. tab-home открыто', keepOne: 'Оставить одну',
+    addedToFavorites: 'Добавлено в избранное', removedFromFavorites: 'Удалено из избранного',
+    confirmRemoveFav: 'Удалить из избранного?',
+    alreadyAdded: 'Уже в избранном',
+    saveFailed: 'Ошибка сохранения (возможно, хранилище заполнено)',
+    favoriteUpdated: 'Избранное обновлено', tabClosed: 'Вкладка закрыта',
+    allTabsClosed: 'Все вкладки закрыты. Новый старт.',
+    closedExtras: 'Дубликаты tab-home закрыты',
+    closedDupes: 'Дубликаты вкладок закрыты',
+    closedNFromX: (n, name) => `Закрыто ${n} вклад. из ${name}`,
+    tabs: 'вклад.',
+    langToggle: 'RU',
+  },
+  de: {
+    favorites: 'Favoriten',
+    add: 'Hinzufügen', save: 'Speichern', cancel: 'Abbrechen', confirmOk: 'Bestätigen',
+    uploadLogo: 'Icon hochladen (oder Bild einfügen)', reset: 'Zurücksetzen', auto: 'Auto',
+    urlLabel: 'URL', titleLabel: 'Titel',
+    titlePlaceholder: 'Titel (optional)',
+    favoritesEmpty: 'Noch nichts angeheftet. Klicke auf +, um eine URL hinzuzufügen, oder markiere rechts einen Tab.',
+    addAFavorite: 'Favorit hinzufügen',
+    edit: 'Bearbeiten', remove: 'Entfernen', moreActions: 'Mehr',
+    rightNow: 'Jetzt', openTabs: 'Offene Tabs', pinned: 'Angeheftet',
+    nTabsCount: (n) => `${n} Tab${n !== 1 ? 's' : ''}`,
+    homepages: 'Startseiten',
+    nDomains: (n) => `${n} Domain${n !== 1 ? 's' : ''}`,
+    nCategories: (n) => `${n} Kategorie${n !== 1 ? 'n' : ''}`,
+    categoryView: 'Kategorie',
+    domainView: 'Domain',
+    categoryAi: 'AI-Tools',
+    categoryDev: 'Entwicklung',
+    categoryDocs: 'Docs & Arbeit',
+    categorySearch: 'Suche & Recherche',
+    categorySocial: 'Social',
+    categoryMedia: 'Video & Medien',
+    categoryCommerce: 'Shopping',
+    categoryFinance: 'Finanzen',
+    categoryLocal: 'Lokale Dateien',
+    categoryOther: 'Sonstiges',
+    searchTabsPlaceholder: 'Tabs suchen',
+    noMatchingTabsTitle: 'Keine passenden Tabs',
+    noMatchingTabsSubtitle: 'Versuche einen anderen Titel, eine Domain oder URL.',
+    collapseGroup: 'Gruppe einklappen',
+    expandGroup: 'Gruppe ausklappen',
+    categoryAuto: 'Auto',
+    categoryOverrideTip: 'Kategorie festlegen',
+    inboxZeroTitle: 'Tab-Inbox leer',
+    inboxZeroSubtitle: 'Alles sauber.',
+    categorySettings: 'Kategorie-Einstellungen',
+    categorySettingsTitle: 'Kategorie-Einstellungen',
+    categorySettingsEmpty: 'Noch keine manuellen Kategorieregeln.',
+    clearCategoryOverrides: 'Alle löschen',
+    resetToAuto: 'Auto',
+    confirmClearCategoryOverrides: 'Alle manuellen Kategorieregeln löschen?',
+    exportConfig: 'Konfiguration exportieren',
+    importConfig: 'Konfiguration importieren',
+    importExport: 'Import/Export',
+    importConfigConfirm: 'Diese Konfiguration importieren und aktuelle Erweiterungseinstellungen ersetzen?',
+    importConfigSuccess: 'Konfiguration importiert',
+    importConfigInvalid: 'Ungültige Konfigurationsdatei',
+    exportConfigSuccess: 'Konfiguration exportiert',
+    nTabsOpen: (n) => `${n} Tab${n !== 1 ? 's' : ''} offen`,
+    dupeBadge: (n) => `Duplikat x ${n}`,
+    closeAllN: (n) => `${n} Tab${n !== 1 ? 's' : ''} schließen`,
+    closeDupes: 'Duplikate schließen',
+    plusN: (n) => `+${n} weitere`,
+    statTabs: 'Offene Tabs',
+    addToFav: 'Zu Favoriten hinzufügen', removeFromFav: 'Aus Favoriten entfernen',
+    pinTip: 'Tab anheften', unpinTip: 'Tab lösen',
+    closeThisTab: 'Diesen Tab schließen',
+    nWolfyTabsOpen: 'tab-home Tabs offen', keepOne: 'Einen behalten',
+    addedToFavorites: 'Zu Favoriten hinzugefügt', removedFromFavorites: 'Aus Favoriten entfernt',
+    confirmRemoveFav: 'Aus Favoriten entfernen?',
+    alreadyAdded: 'Bereits in Favoriten',
+    saveFailed: 'Speichern fehlgeschlagen (Speicher evtl. voll)',
+    favoriteUpdated: 'Favorit aktualisiert', tabClosed: 'Tab geschlossen',
+    allTabsClosed: 'Alle Tabs geschlossen. Frischer Start.',
+    closedExtras: 'Doppelte tab-home Tabs geschlossen',
+    closedDupes: 'Doppelte Tabs geschlossen',
+    closedNFromX: (n, name) => `${n} Tab${n !== 1 ? 's' : ''} von ${name} geschlossen`,
+    tabs: 'Tabs',
+    langToggle: 'DE',
+  },
+  fr: {
+    favorites: 'Favoris',
+    add: 'Ajouter', save: 'Enregistrer', cancel: 'Annuler', confirmOk: 'Confirmer',
+    uploadLogo: 'Importer une icône (ou coller une image)', reset: 'Réinitialiser', auto: 'Auto',
+    urlLabel: 'URL', titleLabel: 'Titre',
+    titlePlaceholder: 'Titre (facultatif)',
+    favoritesEmpty: 'Aucun favori pour le moment. Cliquez sur + pour ajouter une URL, ou étoilez un onglet à droite.',
+    addAFavorite: 'Ajouter un favori',
+    edit: 'Modifier', remove: 'Supprimer', moreActions: 'Plus',
+    rightNow: 'Maintenant', openTabs: 'Onglets ouverts', pinned: 'Épinglés',
+    nTabsCount: (n) => `${n} onglet${n !== 1 ? 's' : ''}`,
+    homepages: 'Pages d’accueil',
+    nDomains: (n) => `${n} domaine${n !== 1 ? 's' : ''}`,
+    nCategories: (n) => `${n} catégorie${n !== 1 ? 's' : ''}`,
+    categoryView: 'Catégorie',
+    domainView: 'Domaine',
+    categoryAi: 'Outils IA',
+    categoryDev: 'Développement',
+    categoryDocs: 'Docs et travail',
+    categorySearch: 'Recherche',
+    categorySocial: 'Social',
+    categoryMedia: 'Vidéo et médias',
+    categoryCommerce: 'Achats',
+    categoryFinance: 'Finance',
+    categoryLocal: 'Fichiers locaux',
+    categoryOther: 'Autre',
+    searchTabsPlaceholder: 'Rechercher des onglets',
+    noMatchingTabsTitle: 'Aucun onglet correspondant',
+    noMatchingTabsSubtitle: 'Essayez un autre titre, domaine ou URL.',
+    collapseGroup: 'Réduire le groupe',
+    expandGroup: 'Développer le groupe',
+    categoryAuto: 'Auto',
+    categoryOverrideTip: 'Définir la catégorie',
+    inboxZeroTitle: 'Plus aucun onglet',
+    inboxZeroSubtitle: 'C’est propre.',
+    categorySettings: 'Paramètres des catégories',
+    categorySettingsTitle: 'Paramètres des catégories',
+    categorySettingsEmpty: 'Aucune règle manuelle pour le moment.',
+    clearCategoryOverrides: 'Tout effacer',
+    resetToAuto: 'Auto',
+    confirmClearCategoryOverrides: 'Effacer toutes les règles manuelles ?',
+    exportConfig: 'Exporter la config',
+    importConfig: 'Importer la config',
+    importExport: 'Importer/exporter',
+    importConfigConfirm: 'Importer cette configuration et remplacer les paramètres actuels ?',
+    importConfigSuccess: 'Configuration importée',
+    importConfigInvalid: 'Fichier de configuration invalide',
+    exportConfigSuccess: 'Configuration exportée',
+    nTabsOpen: (n) => `${n} onglet${n !== 1 ? 's' : ''} ouvert${n !== 1 ? 's' : ''}`,
+    dupeBadge: (n) => `doublon x ${n}`,
+    closeAllN: (n) => `Fermer ${n} onglet${n !== 1 ? 's' : ''}`,
+    closeDupes: 'Fermer les doublons',
+    plusN: (n) => `+${n} de plus`,
+    statTabs: 'Onglets ouverts',
+    addToFav: 'Ajouter aux favoris', removeFromFav: 'Retirer des favoris',
+    pinTip: 'Épingler l’onglet', unpinTip: 'Désépingler',
+    closeThisTab: 'Fermer cet onglet',
+    nWolfyTabsOpen: 'onglets tab-home ouverts', keepOne: 'En garder un',
+    addedToFavorites: 'Ajouté aux favoris', removedFromFavorites: 'Retiré des favoris',
+    confirmRemoveFav: 'Retirer des favoris ?',
+    alreadyAdded: 'Déjà dans les favoris',
+    saveFailed: 'Échec de l’enregistrement (stockage peut-être plein)',
+    favoriteUpdated: 'Favori mis à jour', tabClosed: 'Onglet fermé',
+    allTabsClosed: 'Tous les onglets sont fermés. Nouveau départ.',
+    closedExtras: 'Onglets tab-home en double fermés',
+    closedDupes: 'Onglets en double fermés',
+    closedNFromX: (n, name) => `${n} onglet${n !== 1 ? 's' : ''} fermé${n !== 1 ? 's' : ''} depuis ${name}`,
+    tabs: 'onglets',
+    langToggle: 'FR',
+  },
+});
+
+const LANG_ORDER = ['zh', 'en', 'es', 'ko', 'ja', 'ru', 'de', 'fr'];
+const LANG_LABELS = {
+  zh: '中',
+  en: 'EN',
+  es: 'ES',
+  ko: 'KO',
+  ja: 'JA',
+  ru: 'RU',
+  de: 'DE',
+  fr: 'FR',
+};
+
 let currentLang = 'en';
 
 function t(key, ...args) {
@@ -112,14 +617,19 @@ function t(key, ...args) {
 async function loadLang() {
   try {
     const { lang } = await chrome.storage.local.get('lang');
-    if (lang === 'zh' || lang === 'en') currentLang = lang;
+    if (LANG_ORDER.includes(lang)) currentLang = lang;
   } catch {}
 }
 
 async function saveLang(lang) {
-  if (lang !== 'zh' && lang !== 'en') return;
+  if (!LANG_ORDER.includes(lang)) return;
   currentLang = lang;
   try { await chrome.storage.local.set({ lang }); } catch {}
+}
+
+function nextLang() {
+  const idx = LANG_ORDER.indexOf(currentLang);
+  return LANG_ORDER[(idx === -1 ? 0 : idx + 1) % LANG_ORDER.length];
 }
 
 
@@ -155,6 +665,78 @@ async function toggleTheme() {
   try { await chrome.storage.local.set({ theme: next }); } catch {}
 }
 
+
+/* ----------------------------------------------------------------
+   OPEN-TABS VIEW MODE - 'category' or 'domain'
+   ---------------------------------------------------------------- */
+let openTabsViewMode = 'category';
+let openTabsSearchQuery = '';
+let collapsedGroupIds = new Set();
+let categoryOverrides = {};
+
+async function loadOpenTabsViewMode() {
+  try {
+    const { openTabsView } = await chrome.storage.local.get('openTabsView');
+    openTabsViewMode = openTabsView === 'domain' ? 'domain' : 'category';
+  } catch {
+    openTabsViewMode = 'category';
+  }
+  paintOpenTabsViewToggle();
+}
+
+async function saveOpenTabsViewMode(mode) {
+  openTabsViewMode = mode === 'domain' ? 'domain' : 'category';
+  paintOpenTabsViewToggle();
+  try { await chrome.storage.local.set({ openTabsView: openTabsViewMode }); } catch {}
+}
+
+async function loadCollapsedGroupIds() {
+  try {
+    const { collapsedTabGroups = [] } = await chrome.storage.local.get('collapsedTabGroups');
+    collapsedGroupIds = new Set(Array.isArray(collapsedTabGroups) ? collapsedTabGroups : []);
+  } catch {
+    collapsedGroupIds = new Set();
+  }
+}
+
+async function saveCollapsedGroupIds() {
+  try { await chrome.storage.local.set({ collapsedTabGroups: [...collapsedGroupIds] }); } catch {}
+}
+
+async function loadCategoryOverrides() {
+  try {
+    const { tabCategoryOverrides = {} } = await chrome.storage.local.get('tabCategoryOverrides');
+    categoryOverrides = tabCategoryOverrides && typeof tabCategoryOverrides === 'object' ? tabCategoryOverrides : {};
+  } catch {
+    categoryOverrides = {};
+  }
+}
+
+async function saveCategoryOverrides() {
+  try { await chrome.storage.local.set({ tabCategoryOverrides: categoryOverrides }); } catch {}
+}
+
+function paintOpenTabsViewToggle() {
+  const categoryBtn = document.getElementById('categoryViewBtn');
+  const domainBtn   = document.getElementById('domainViewBtn');
+  if (categoryBtn) {
+    categoryBtn.classList.toggle('active', openTabsViewMode === 'category');
+    categoryBtn.setAttribute('aria-pressed', openTabsViewMode === 'category' ? 'true' : 'false');
+  }
+  if (domainBtn) {
+    domainBtn.classList.toggle('active', openTabsViewMode === 'domain');
+    domainBtn.setAttribute('aria-pressed', openTabsViewMode === 'domain' ? 'true' : 'false');
+  }
+}
+
+function tabMatchesSearch(tab, query) {
+  if (!query) return true;
+  const hostname = getHostnameForTab(tab);
+  const label = cleanTitle(smartTitle(stripTitleNoise(tab.title || ''), tab.url), hostname);
+  const haystack = `${hostname} ${tab.title || ''} ${label} ${tab.url || ''}`.toLowerCase();
+  return haystack.includes(query);
+}
+
 /**
  * applyStaticI18n()
  *
@@ -162,7 +744,7 @@ async function toggleTheme() {
  * rebuilt by renderStaticDashboard. Called on init and on language switch.
  */
 function applyStaticI18n() {
-  document.documentElement.lang = currentLang === 'zh' ? 'zh' : 'en';
+  document.documentElement.lang = currentLang;
 
   const set = (selector, key, attr = 'textContent') => {
     const el = document.querySelector(selector);
@@ -171,8 +753,14 @@ function applyStaticI18n() {
     else el.setAttribute(attr, t(key));
   };
 
-  // Header toggle button — shows the OTHER language as a hint to click
-  set('#langToggle', 'langToggle');
+  // Header language button cycles through LANG_ORDER.
+  const langBtn = document.getElementById('langToggle');
+  if (langBtn) {
+    langBtn.textContent = LANG_LABELS[currentLang] || currentLang.toUpperCase();
+    langBtn.title = `${LANG_LABELS[currentLang] || currentLang.toUpperCase()} -> ${LANG_LABELS[nextLang()] || nextLang().toUpperCase()}`;
+  }
+  set('#configToggle', 'importExport');
+  set('#configToggle', 'importExport', 'title');
 
   // Favorites column
   set('.favorites-column .section-header h2', 'favorites');
@@ -193,6 +781,9 @@ function applyStaticI18n() {
 
   // Open tabs section default title (overwritten by render when tabs exist)
   set('#openTabsSectionTitle', 'rightNow');
+  set('#categoryViewBtn', 'categoryView');
+  set('#domainViewBtn', 'domainView');
+  set('#openTabsSearchInput', 'searchTabsPlaceholder', 'placeholder');
 
   // Footer stat
   set('.stat-label', 'statTabs');
@@ -732,13 +1323,13 @@ function checkAndShowEmptyState() {
           <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
         </svg>
       </div>
-      <div class="empty-title">Inbox zero, but for tabs.</div>
-      <div class="empty-subtitle">You're free.</div>
+      <div class="empty-title">${t('inboxZeroTitle')}</div>
+      <div class="empty-subtitle">${t('inboxZeroSubtitle')}</div>
     </div>
   `;
 
   const countEl = document.getElementById('openTabsSectionCount');
-  if (countEl) countEl.textContent = '0 domains';
+  if (countEl) countEl.textContent = openTabsViewMode === 'category' ? t('nCategories', 0) : t('nDomains', 0);
 }
 
 /**
@@ -1005,6 +1596,264 @@ function getFaviconFallbackChain(pageUrl, size = 128) {
   ].filter(Boolean);
 }
 
+
+/* ----------------------------------------------------------------
+   RULE-BASED TAB CATEGORIES
+   ---------------------------------------------------------------- */
+const TAB_CATEGORIES = [
+  {
+    key: 'ai',
+    labelKey: 'categoryAi',
+    label: 'AI Tools',
+    hosts: ['chatgpt.com', 'chat.openai.com', 'claude.ai', 'gemini.google.com', 'perplexity.ai', 'poe.com', 'copilot.microsoft.com'],
+    title: ['chatgpt', 'claude', 'gemini', 'perplexity', 'midjourney', 'stable diffusion', 'copilot'],
+  },
+  {
+    key: 'dev',
+    labelKey: 'categoryDev',
+    label: 'Development',
+    hosts: ['github.com', 'gitlab.com', 'bitbucket.org', 'stackoverflow.com', 'developer.mozilla.org', 'npmjs.com', 'vercel.com', 'localhost', '127.0.0.1'],
+    title: ['github', 'pull request', 'issue #', 'stackoverflow', 'mdn', 'npm', 'api docs', 'localhost'],
+  },
+  {
+    key: 'docs',
+    labelKey: 'categoryDocs',
+    label: 'Docs & Work',
+    hosts: ['docs.google.com', 'drive.google.com', 'notion.so', 'slack.com', 'app.slack.com', 'calendar.google.com', 'meet.google.com', 'office.com', 'sharepoint.com'],
+    title: ['google docs', 'google drive', 'notion', 'slack', 'calendar', 'meeting', 'document', 'spreadsheet'],
+  },
+  {
+    key: 'search',
+    labelKey: 'categorySearch',
+    label: 'Search & Research',
+    hosts: ['google.com', 'bing.com', 'duckduckgo.com', 'wikipedia.org', 'arxiv.org', 'scholar.google.com'],
+    title: ['google search', 'bing', 'wikipedia', 'arxiv', 'scholar'],
+  },
+  {
+    key: 'social',
+    labelKey: 'categorySocial',
+    label: 'Social',
+    hosts: ['x.com', 'twitter.com', 'reddit.com', 'linkedin.com', 'facebook.com', 'instagram.com', 'xiaohongshu.com'],
+    title: ['twitter', 'reddit', 'linkedin', 'facebook', 'instagram', 'rednote'],
+  },
+  {
+    key: 'media',
+    labelKey: 'categoryMedia',
+    label: 'Video & Media',
+    hosts: ['youtube.com', 'music.youtube.com', 'youtu.be', 'netflix.com', 'spotify.com', 'bilibili.com', 'vimeo.com'],
+    title: ['youtube', 'video', 'music', 'podcast', 'spotify', 'bilibili'],
+  },
+  {
+    key: 'commerce',
+    labelKey: 'categoryCommerce',
+    label: 'Shopping',
+    hosts: ['amazon.com', 'taobao.com', 'tmall.com', 'jd.com', 'aliexpress.com', 'shopify.com', 'etsy.com'],
+    title: ['amazon', 'cart', 'checkout', 'order', 'shopping'],
+  },
+  {
+    key: 'finance',
+    labelKey: 'categoryFinance',
+    label: 'Finance',
+    hosts: ['binance.com', 'coinmarketcap.com', 'tradingview.com', 'paypal.com', 'stripe.com'],
+    title: ['tradingview', 'binance', 'crypto', 'market', 'invoice', 'payment'],
+  },
+  {
+    key: 'local',
+    labelKey: 'categoryLocal',
+    label: 'Local Files',
+    hosts: ['local-files'],
+    title: ['file://'],
+  },
+  {
+    key: 'other',
+    labelKey: 'categoryOther',
+    label: 'Other',
+    hosts: [],
+    title: [],
+  },
+];
+
+function getHostnameForTab(tab) {
+  const url = tab && tab.url ? tab.url : '';
+  if (url.startsWith('file://')) return 'local-files';
+  try { return new URL(url).hostname.replace(/^www\./, ''); }
+  catch { return ''; }
+}
+
+function matchesHost(hostname, hostRule) {
+  return hostname === hostRule || hostname.endsWith(`.${hostRule}`);
+}
+
+function classifyTab(tab) {
+  const hostname = getHostnameForTab(tab);
+  const overrideKey = categoryOverrides[hostname];
+  const overrideCategory = overrideKey ? TAB_CATEGORIES.find(c => c.key === overrideKey) : null;
+  if (overrideCategory) return overrideCategory;
+  const haystack = `${hostname} ${tab.title || ''} ${tab.url || ''}`.toLowerCase();
+  for (const category of TAB_CATEGORIES) {
+    if (category.key === 'other') continue;
+    if (category.hosts.some(host => matchesHost(hostname, host))) return category;
+    if (category.title.some(term => haystack.includes(term))) return category;
+  }
+  return TAB_CATEGORIES.find(c => c.key === 'other');
+}
+
+function stableGroupId(group) {
+  const raw = `${group.type || 'domain'}-${group.domain || group.key || 'group'}`;
+  return raw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'group';
+}
+
+function renderCategoryOverrideSelect(hostname) {
+  const current = categoryOverrides[hostname] || '';
+  const options = [
+    `<option value="">${t('categoryAuto')}</option>`,
+    ...TAB_CATEGORIES
+      .filter(c => c.key !== 'other')
+      .map(c => `<option value="${c.key}"${current === c.key ? ' selected' : ''}>${t(c.labelKey)}</option>`),
+    `<option value="other"${current === 'other' ? ' selected' : ''}>${t('categoryOther')}</option>`,
+  ].join('');
+  return `<select class="chip-category-select" data-tab-host="${hostname.replace(/"/g, '&quot;')}" title="${t('categoryOverrideTip')}" aria-label="${t('categoryOverrideTip')}">${options}</select>`;
+}
+
+function categoryLabelByKey(key) {
+  const category = TAB_CATEGORIES.find(c => c.key === key);
+  return category ? t(category.labelKey) : t('categoryOther');
+}
+
+function renderCategorySettings() {
+  const titleEl = document.getElementById('categorySettingsTitle');
+  const listEl = document.getElementById('categorySettingsList');
+  const clearBtn = document.getElementById('categorySettingsClear');
+  const exportBtn = document.getElementById('categorySettingsExport');
+  const importBtn = document.getElementById('categorySettingsImport');
+  if (titleEl) titleEl.textContent = t('categorySettingsTitle');
+  if (clearBtn) clearBtn.textContent = t('clearCategoryOverrides');
+  if (exportBtn) exportBtn.textContent = t('exportConfig');
+  if (importBtn) importBtn.textContent = t('importConfig');
+  if (!listEl) return;
+
+  const rows = Object.entries(categoryOverrides)
+    .filter(([host, key]) => host && key)
+    .sort(([a], [b]) => a.localeCompare(b));
+
+  if (clearBtn) clearBtn.style.display = rows.length > 0 ? 'inline-flex' : 'none';
+
+  if (rows.length === 0) {
+    listEl.innerHTML = `<div class="category-settings-empty">${t('categorySettingsEmpty')}</div>`;
+    return;
+  }
+
+  listEl.innerHTML = rows.map(([host, key]) => `
+    <div class="category-settings-row">
+      <div class="category-settings-host" title="${host.replace(/"/g, '&quot;')}">${host}</div>
+      <div class="category-settings-label">${categoryLabelByKey(key)}</div>
+      <button type="button" class="category-settings-reset" data-action="reset-category-override" data-tab-host="${host.replace(/"/g, '&quot;')}">${t('resetToAuto')}</button>
+    </div>
+  `).join('');
+}
+
+function openCategorySettings() {
+  const modal = document.getElementById('categorySettingsModal');
+  if (!modal) return;
+  renderCategorySettings();
+  modal.style.display = 'flex';
+}
+
+function closeCategorySettings() {
+  const modal = document.getElementById('categorySettingsModal');
+  if (modal) modal.style.display = 'none';
+}
+
+const CONFIG_KEYS = [
+  'favorites',
+  'lang',
+  'theme',
+  'openTabsView',
+  'collapsedTabGroups',
+  'tabCategoryOverrides',
+];
+
+function sanitizeConfig(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const source = raw.data && typeof raw.data === 'object' ? raw.data : raw;
+  const clean = {};
+
+  if (Array.isArray(source.favorites)) {
+    clean.favorites = source.favorites.filter(item => item && typeof item === 'object');
+  }
+  if (LANG_ORDER.includes(source.lang)) clean.lang = source.lang;
+  if (source.theme === 'dark' || source.theme === 'light') clean.theme = source.theme;
+  if (source.openTabsView === 'category' || source.openTabsView === 'domain') clean.openTabsView = source.openTabsView;
+  if (Array.isArray(source.collapsedTabGroups)) {
+    clean.collapsedTabGroups = source.collapsedTabGroups.filter(v => typeof v === 'string');
+  }
+  if (source.tabCategoryOverrides && typeof source.tabCategoryOverrides === 'object' && !Array.isArray(source.tabCategoryOverrides)) {
+    const validKeys = new Set(TAB_CATEGORIES.map(c => c.key));
+    clean.tabCategoryOverrides = Object.fromEntries(
+      Object.entries(source.tabCategoryOverrides)
+        .filter(([host, key]) => typeof host === 'string' && typeof key === 'string' && validKeys.has(key))
+    );
+  }
+
+  return Object.keys(clean).length > 0 ? clean : null;
+}
+
+async function exportConfig() {
+  const data = await chrome.storage.local.get(CONFIG_KEYS);
+  const payload = {
+    app: 'tab-home',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    data,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `tab-home-config-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(t('exportConfigSuccess'));
+}
+
+async function importConfigFromFile(file) {
+  if (!file) return;
+  let parsed;
+  try {
+    parsed = JSON.parse(await file.text());
+  } catch {
+    showToast(t('importConfigInvalid'));
+    return;
+  }
+
+  const clean = sanitizeConfig(parsed);
+  if (!clean) {
+    showToast(t('importConfigInvalid'));
+    return;
+  }
+
+  const ok = await showConfirm({
+    message: t('importConfigConfirm'),
+    okLabel: t('importConfig'),
+  });
+  if (!ok) return;
+
+  await chrome.storage.local.remove(CONFIG_KEYS);
+  await chrome.storage.local.set(clean);
+  currentLang = LANG_ORDER.includes(clean.lang) ? clean.lang : 'en';
+  openTabsViewMode = clean.openTabsView === 'domain' ? 'domain' : 'category';
+  collapsedGroupIds = new Set(clean.collapsedTabGroups || []);
+  categoryOverrides = clean.tabCategoryOverrides || {};
+  document.documentElement.dataset.theme = clean.theme === 'dark' ? 'dark' : 'light';
+  paintThemeToggle();
+  applyStaticI18n();
+  renderCategorySettings();
+  await renderDashboard();
+  showToast(t('importConfigSuccess'));
+}
+
 // Global error-handler: when an <img class="favorite-favicon"> 404s, walk
 // the fallback chain stored in data-fallback. Capture phase because `error`
 // events don't bubble.
@@ -1182,10 +2031,13 @@ function buildOverflowChips(hiddenTabs, urlCounts = {}, favoritedUrls = new Set(
     const isFav     = favoritedUrls.has(tab.url);
     const isPinned  = !!tab.pinned;
     const faviconUrl = getFaviconUrl(tab.url, 32);
+    const tabHost = getHostnameForTab(tab);
+    const categorySelect = renderCategoryOverrideSelect(tabHost);
     return `<div class="page-chip clickable${chipClass}" data-action="focus-tab" data-tab-url="${safeUrl}" data-tab-id="${tab.id}" title="${safeTitle}">
       ${faviconUrl ? `<img class="chip-favicon" src="${faviconUrl}" alt="" onerror="this.style.display='none'">` : ''}
       <span class="chip-text">${label}</span>${dupeTag}
       <div class="chip-actions">
+        ${categorySelect}
         <button class="chip-action chip-star${isFav ? ' active' : ''}" data-action="favorite-tab" data-tab-url="${safeUrl}" data-tab-title="${safeTitle}" title="${isFav ? t('removeFromFav') : t('addToFav')}">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" /></svg>
         </button>
@@ -1221,7 +2073,10 @@ function renderDomainCard(group, favoritedUrls = new Set()) {
   const tabs      = group.tabs || [];
   const tabCount  = tabs.length;
   const isLanding = group.domain === '__landing-pages__';
-  const stableId  = 'domain-' + group.domain.replace(/[^a-z0-9]/g, '-');
+  const stableId  = stableGroupId(group);
+  const groupLabel = isLanding ? t('homepages') : (group.label || friendlyDomain(group.domain));
+  const groupClass = group.type === 'category' ? ` category-card category-${group.key}` : ' domain-card';
+  const isCollapsed = collapsedGroupIds.has(stableId);
 
   // Count duplicates (exact URL match)
   const urlCounts = {};
@@ -1246,7 +2101,8 @@ function renderDomainCard(group, favoritedUrls = new Set()) {
   const extraCount  = uniqueTabs.length - visibleTabs.length;
 
   const pageChips = visibleTabs.map(tab => {
-    let label = cleanTitle(smartTitle(stripTitleNoise(tab.title || ''), tab.url), group.domain);
+    const tabHostname = getHostnameForTab(tab) || group.domain;
+    let label = cleanTitle(smartTitle(stripTitleNoise(tab.title || ''), tab.url), tabHostname);
     // For localhost tabs, prepend port number so you can tell projects apart
     try {
       const parsed = new URL(tab.url);
@@ -1262,10 +2118,13 @@ function renderDomainCard(group, favoritedUrls = new Set()) {
     const isFav     = favoritedUrls.has(tab.url);
     const isPinned  = !!tab.pinned;
     const faviconUrl = getFaviconUrl(tab.url, 32);
+    const tabHost = getHostnameForTab(tab);
+    const categorySelect = renderCategoryOverrideSelect(tabHost);
     return `<div class="page-chip clickable${chipClass}" data-action="focus-tab" data-tab-url="${safeUrl}" data-tab-id="${tab.id}" title="${safeTitle}">
       ${faviconUrl ? `<img class="chip-favicon" src="${faviconUrl}" alt="" onerror="this.style.display='none'">` : ''}
       <span class="chip-text">${label}</span>${dupeTag}
       <div class="chip-actions">
+        ${categorySelect}
         <button class="chip-action chip-star${isFav ? ' active' : ''}" data-action="favorite-tab" data-tab-url="${safeUrl}" data-tab-title="${safeTitle}" title="${isFav ? t('removeFromFav') : t('addToFav')}">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" /></svg>
         </button>
@@ -1280,18 +2139,23 @@ function renderDomainCard(group, favoritedUrls = new Set()) {
   }).join('') + (extraCount > 0 ? buildOverflowChips(uniqueTabs.slice(8), urlCounts, favoritedUrls) : '');
 
   // Close-all icon-only button at the top-right of the card. Tooltip carries the label.
+  const collapseBtn = `
+    <button class="action-btn mission-collapse" data-action="toggle-group-collapse" data-group-id="${stableId}" title="${isCollapsed ? t('expandGroup') : t('collapseGroup')}" aria-label="${isCollapsed ? t('expandGroup') : t('collapseGroup')}">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+    </button>`;
   const closeAllBtn = `
-    <button class="action-btn close-tabs mission-close-all" data-action="close-domain-tabs" data-domain-id="${stableId}" title="${t('closeAllN', tabCount)}">
+    <button class="action-btn close-tabs mission-close-all" data-action="close-domain-tabs" data-group-id="${stableId}" title="${t('closeAllN', tabCount)}">
       ${ICONS.close}
     </button>`;
 
   return `
-    <div class="mission-card domain-card ${hasDupes ? 'has-amber-bar' : 'has-neutral-bar'}" data-domain-id="${stableId}">
+    <div class="mission-card${groupClass} ${isCollapsed ? 'is-collapsed' : ''} ${hasDupes ? 'has-amber-bar' : 'has-neutral-bar'}" data-group-id="${stableId}">
       <div class="status-bar"></div>
       <div class="mission-content">
         <div class="mission-top">
-          <span class="mission-name">${isLanding ? t('homepages') : (group.label || friendlyDomain(group.domain))}</span>
+          <span class="mission-name">${groupLabel}</span>
           ${tabBadge}
+          ${collapseBtn}
           ${closeAllBtn}
         </div>
         <div class="mission-pages">${pageChips}</div>
@@ -1405,6 +2269,11 @@ async function renderStaticDashboard() {
   // --- Fetch tabs ---
   await fetchOpenTabs();
   const realTabs = getRealTabs();
+  const searchQuery = openTabsSearchQuery.trim().toLowerCase();
+  const visibleRealTabs = searchQuery
+    ? realTabs.filter(tab => tabMatchesSearch(tab, searchQuery))
+    : realTabs;
+  paintOpenTabsViewToggle();
 
   // --- Group tabs by domain ---
   // Tabs are grouped purely by hostname. The original tab-out had a special
@@ -1523,11 +2392,46 @@ async function renderStaticDashboard() {
     });
   }
 
+  function groupTabsByCategory(tabs) {
+    const groupMap = {};
+    const tabRecency = (t) => (t.lastAccessed || 0);
+    for (const tab of tabs) {
+      const category = classifyTab(tab);
+      if (!category) continue;
+      if (!groupMap[category.key]) {
+        groupMap[category.key] = {
+          type: 'category',
+          key: category.key,
+          domain: category.key,
+          label: category.labelKey ? t(category.labelKey) : category.label,
+          tabs: [],
+          order: TAB_CATEGORIES.findIndex(c => c.key === category.key),
+        };
+      }
+      groupMap[category.key].tabs.push(tab);
+    }
+
+    for (const g of Object.values(groupMap)) {
+      g.tabs.sort((a, b) => {
+        const t = tabRecency(b) - tabRecency(a);
+        return t !== 0 ? t : (b.id - a.id);
+      });
+    }
+
+    return Object.values(groupMap).sort((a, b) => {
+      if (a.order !== b.order) return a.order - b.order;
+      const aTime = a.tabs[0] ? tabRecency(a.tabs[0]) : 0;
+      const bTime = b.tabs[0] ? tabRecency(b.tabs[0]) : 0;
+      return bTime - aTime;
+    });
+  }
+
   // Split tabs into pinned + regular and group each subset separately.
-  const pinnedRealTabs  = realTabs.filter(t => t.pinned);
-  const regularRealTabs = realTabs.filter(t => !t.pinned);
-  pinnedDomainGroups = groupTabsByDomain(pinnedRealTabs);
-  domainGroups       = groupTabsByDomain(regularRealTabs);
+  const pinnedRealTabs  = visibleRealTabs.filter(t => t.pinned);
+  const regularRealTabs = visibleRealTabs.filter(t => !t.pinned);
+  const groupTabs = openTabsViewMode === 'category' ? groupTabsByCategory : groupTabsByDomain;
+  pinnedDomainGroups = groupTabs(pinnedRealTabs);
+  domainGroups       = groupTabs(regularRealTabs);
 
   // --- Render domain cards ---
   const openTabsSection       = document.getElementById('openTabsSection');
@@ -1563,15 +2467,31 @@ async function renderStaticDashboard() {
 
   if (domainGroups.length > 0 && openTabsSubSection) {
     if (openTabsSectionTitle) openTabsSectionTitle.textContent = t('openTabs');
-    openTabsSectionCount.innerHTML = t('nDomains', domainGroups.length);
+    openTabsSectionCount.innerHTML = openTabsViewMode === 'category'
+      ? t('nCategories', domainGroups.length)
+      : t('nDomains', domainGroups.length);
     if (openTabsSectionAction) {
-      openTabsSectionAction.innerHTML = `<button class="action-btn close-tabs" data-action="close-all-open-tabs">${ICONS.close} ${t('closeAllN', regularRealTabs.length)}</button>`;
+      openTabsSectionAction.innerHTML = `
+        <button class="action-btn" data-action="open-category-settings">${t('categorySettings')}</button>
+        <button class="action-btn close-tabs" data-action="close-all-open-tabs">${ICONS.close} ${t('closeAllN', regularRealTabs.length)}</button>`;
     }
     openTabsMissionsEl.innerHTML = domainGroups.map(g => renderDomainCard(g, favoritedUrls)).join('');
     openTabsSubSection.style.display = 'block';
+  } else if (searchQuery && openTabsSubSection) {
+    if (openTabsSectionTitle) openTabsSectionTitle.textContent = t('openTabs');
+    openTabsSectionCount.innerHTML = openTabsViewMode === 'category' ? t('nCategories', 0) : t('nDomains', 0);
+    if (openTabsSectionAction) {
+      openTabsSectionAction.innerHTML = `<button class="action-btn" data-action="open-category-settings">${t('categorySettings')}</button>`;
+    }
+    openTabsMissionsEl.innerHTML = `
+      <div class="missions-empty-state">
+        <div class="empty-title">${t('noMatchingTabsTitle')}</div>
+        <div class="empty-subtitle">${t('noMatchingTabsSubtitle')}</div>
+      </div>`;
+    openTabsSubSection.style.display = 'block';
   } else if (openTabsSubSection) {
     openTabsSubSection.style.display = 'none';
-    if (openTabsSectionAction) openTabsSectionAction.innerHTML = '';
+    if (openTabsSectionAction) openTabsSectionAction.innerHTML = `<button class="action-btn" data-action="open-category-settings">${t('categorySettings')}</button>`;
   }
 
   // --- Footer stats ---
@@ -1599,6 +2519,11 @@ async function renderDashboard() {
    ---------------------------------------------------------------- */
 
 document.addEventListener('click', async (e) => {
+  if (e.target.closest('.chip-category-select')) {
+    e.stopPropagation();
+    return;
+  }
+
   // Walk up the DOM to find the nearest element with data-action
   const actionEl = e.target.closest('[data-action]');
   if (!actionEl) return;
@@ -1621,7 +2546,7 @@ document.addEventListener('click', async (e) => {
 
   // ---- Language toggle ----
   if (action === 'toggle-lang') {
-    await saveLang(currentLang === 'zh' ? 'en' : 'zh');
+    await saveLang(nextLang());
     applyStaticI18n();
     await renderDashboard();
     return;
@@ -1630,6 +2555,61 @@ document.addEventListener('click', async (e) => {
   // ---- Theme toggle (light / dark) ----
   if (action === 'toggle-theme') {
     await toggleTheme();
+    return;
+  }
+
+  // ---- Open-tabs view mode ----
+  if (action === 'set-tabs-view') {
+    const nextMode = actionEl.dataset.viewMode === 'domain' ? 'domain' : 'category';
+    if (nextMode !== openTabsViewMode) {
+      await saveOpenTabsViewMode(nextMode);
+      await renderDashboard();
+    }
+    return;
+  }
+
+  // ---- Category settings modal ----
+  if (action === 'open-category-settings') {
+    openCategorySettings();
+    return;
+  }
+
+  if (action === 'close-category-settings') {
+    closeCategorySettings();
+    return;
+  }
+
+  if (action === 'reset-category-override') {
+    const hostname = actionEl.dataset.tabHost;
+    if (!hostname) return;
+    delete categoryOverrides[hostname];
+    await saveCategoryOverrides();
+    renderCategorySettings();
+    await renderDashboard();
+    return;
+  }
+
+  if (action === 'clear-category-overrides') {
+    const ok = await showConfirm({
+      message: t('confirmClearCategoryOverrides'),
+      okLabel: t('clearCategoryOverrides'),
+    });
+    if (!ok) return;
+    categoryOverrides = {};
+    await saveCategoryOverrides();
+    renderCategorySettings();
+    await renderDashboard();
+    return;
+  }
+
+  if (action === 'export-config') {
+    await exportConfig();
+    return;
+  }
+
+  if (action === 'trigger-import-config') {
+    const input = document.getElementById('configImportInput');
+    if (input) input.click();
     return;
   }
 
@@ -1674,6 +2654,11 @@ document.addEventListener('click', async (e) => {
   // ---- Click on modal backdrop closes it ----
   if (e.target.id === 'favoritesModal') {
     closeFavoriteModal();
+    return;
+  }
+
+  if (e.target.id === 'categorySettingsModal') {
+    closeCategorySettings();
     return;
   }
 
@@ -1765,6 +2750,18 @@ document.addEventListener('click', async (e) => {
 
   const card = actionEl.closest('.mission-card');
 
+  // ---- Collapse / expand a group card ----
+  if (action === 'toggle-group-collapse') {
+    e.stopPropagation();
+    const groupId = actionEl.dataset.groupId;
+    if (!groupId) return;
+    if (collapsedGroupIds.has(groupId)) collapsedGroupIds.delete(groupId);
+    else collapsedGroupIds.add(groupId);
+    await saveCollapsedGroupIds();
+    await renderDashboard();
+    return;
+  }
+
   // ---- Expand overflow chips ("+N more") ----
   if (action === 'expand-chips') {
     const overflowContainer = actionEl.parentElement.querySelector('.page-chips-overflow');
@@ -1851,11 +2848,11 @@ document.addEventListener('click', async (e) => {
 
   // ---- Close all tabs in a domain group ----
   if (action === 'close-domain-tabs') {
-    const domainId    = actionEl.dataset.domainId;
+    const groupId     = actionEl.dataset.groupId;
     // Search the right group list based on which sub-section the X is in.
     const inPinned    = !!actionEl.closest('#pinnedSubSection');
     const sourceList  = inPinned ? pinnedDomainGroups : domainGroups;
-    const group       = sourceList.find(g => 'domain-' + g.domain.replace(/[^a-z0-9]/g, '-') === domainId);
+    const group       = sourceList.find(g => stableGroupId(g) === groupId);
     if (!group) return;
 
     // Close exactly THIS group's tabs by id — robust against same-URL tabs
@@ -1918,10 +2915,14 @@ document.addEventListener('click', async (e) => {
 
   // ---- Close ALL open tabs ----
   if (action === 'close-all-open-tabs') {
-    const allUrls = openTabs
-      .filter(t => t.url && !t.url.startsWith('chrome') && !t.url.startsWith('about:'))
-      .map(t => t.url);
-    await closeTabsByUrls(allUrls);
+    const tabIds = domainGroups
+      .flatMap(g => g.tabs || [])
+      .map(t => t.id)
+      .filter(Boolean);
+    if (tabIds.length > 0) {
+      try { await chrome.tabs.remove(tabIds); } catch {}
+      await fetchOpenTabs();
+    }
     playCloseSound();
 
     document.querySelectorAll('#openTabsMissions .mission-card').forEach(c => {
@@ -2107,6 +3108,8 @@ document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   const modal = document.getElementById('favoritesModal');
   if (modal && modal.style.display !== 'none') { closeFavoriteModal(); return; }
+  const categoryModal = document.getElementById('categorySettingsModal');
+  if (categoryModal && categoryModal.style.display !== 'none') { closeCategorySettings(); return; }
   closeFavoriteMenu();
 });
 
@@ -2167,6 +3170,22 @@ async function stageCustomLogoFromBlob(blob) {
 
 // ---- Logo file picker — read as base64 data URL, show in preview ----
 document.addEventListener('change', (e) => {
+  if (e.target.classList && e.target.classList.contains('chip-category-select')) {
+    const hostname = e.target.dataset.tabHost;
+    if (!hostname) return;
+    const categoryKey = e.target.value;
+    if (categoryKey) categoryOverrides[hostname] = categoryKey;
+    else delete categoryOverrides[hostname];
+    saveCategoryOverrides().then(() => renderDashboard());
+    return;
+  }
+
+  if (e.target.id === 'configImportInput') {
+    const file = e.target.files && e.target.files[0];
+    importConfigFromFile(file).finally(() => { e.target.value = ''; });
+    return;
+  }
+
   if (e.target.id !== 'favoritesLogoInput') return;
   const file = e.target.files && e.target.files[0];
   if (file) stageCustomLogoFromBlob(file);
@@ -2194,6 +3213,12 @@ document.addEventListener('paste', async (e) => {
 //      is staged, pull a favicon for the new domain so the preview tracks
 //      what the saved card will look like. ----
 document.addEventListener('input', (e) => {
+  if (e.target.id === 'openTabsSearchInput') {
+    openTabsSearchQuery = e.target.value || '';
+    renderDashboard();
+    return;
+  }
+
   if (e.target.id !== 'favoritesUrlInput') return;
   if (pendingLogoDataUrl) return;          // user staged an upload — leave it alone
   const form = document.getElementById('favoritesForm');
@@ -2407,6 +3432,9 @@ if (chrome.storage && chrome.storage.onChanged) {
 (async () => {
   await loadLang();
   await loadTheme();
+  await loadOpenTabsViewMode();
+  await loadCollapsedGroupIds();
+  await loadCategoryOverrides();
   await migrateAwayFromFolders();
   applyStaticI18n();
   await renderDashboard();

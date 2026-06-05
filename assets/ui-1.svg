@@ -1,0 +1,82 @@
+<svg width="1440" height="820" viewBox="0 0 1440 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="820" fill="#050811"/>
+  <path d="M0 278C207 337 367 222 573 177C814 124 1075 151 1440 314" stroke="#0ea5e9" stroke-width="2" opacity=".35"/>
+  <path d="M0 602C270 525 498 615 721 677C985 751 1192 632 1440 520" stroke="#7c3aed" stroke-width="3" opacity=".45"/>
+  <path d="M0 738C250 811 462 666 679 606C952 530 1139 600 1440 450" stroke="#f59e0b" stroke-width="2" opacity=".3"/>
+  <rect x="24" y="24" width="132" height="28" rx="14" fill="#111827" stroke="#2b3447"/>
+  <text x="40" y="43" fill="#f8fafc" font-family="Inter,Segoe UI,Arial" font-size="12" font-weight="700">FRIDAY · 05/06/2026</text>
+  <circle cx="1370" cy="39" r="18" fill="#111827" stroke="#2b3447"/>
+  <circle cx="1410" cy="39" r="18" fill="#111827" stroke="#2b3447"/>
+  <text x="1364" y="44" fill="#cbd5e1" font-family="Inter,Segoe UI,Arial" font-size="15">☼</text>
+  <text x="1404" y="44" fill="#cbd5e1" font-family="Inter,Segoe UI,Arial" font-size="14">中</text>
+  <line x1="24" y1="72" x2="1418" y2="72" stroke="#233044"/>
+  <text x="24" y="118" fill="#f8fafc" font-family="Inter,Segoe UI,Arial" font-size="15" font-weight="800">FAVORITES</text>
+  <line x1="98" y1="113" x2="234" y2="113" stroke="#283244"/>
+  <circle cx="260" cy="111" r="15" fill="#111827" stroke="#334155"/>
+  <text x="255" y="117" fill="#94a3b8" font-family="Inter,Segoe UI,Arial" font-size="20">+</text>
+  <g font-family="Inter,Segoe UI,Arial" font-size="12" font-weight="700" fill="#e5e7eb">
+    <rect x="24" y="154" width="76" height="76" rx="12" fill="#121626" stroke="#262d3f"/>
+    <rect x="43" y="171" width="38" height="38" rx="12" fill="#fff"/>
+    <path d="M62 180l15 8-3 17H50l-3-17 15-8z" fill="#111827"/>
+    <text x="44" y="250">GitHub</text>
+    <rect x="116" y="154" width="76" height="76" rx="12" fill="#121626" stroke="#262d3f"/>
+    <rect x="135" y="171" width="38" height="38" rx="12" fill="#fff"/>
+    <text x="145" y="197" fill="#111827" font-size="18">AI</text>
+    <text x="137" y="250">ChatGPT</text>
+    <rect x="208" y="154" width="76" height="76" rx="12" fill="#121626" stroke="#262d3f"/>
+    <path d="M246 174l11 25-11 11-11-11 11-25z" fill="#22d3ee"/>
+    <path d="M246 174l-11 25-13-9 24-16z" fill="#f97316"/>
+    <path d="M246 174l11 25 13-9-24-16z" fill="#8b5cf6"/>
+    <text x="230" y="250">Gemini</text>
+  </g>
+  <line x1="314" y1="99" x2="314" y2="760" stroke="#283244"/>
+  <text x="352" y="118" fill="#f8fafc" font-family="Inter,Segoe UI,Arial" font-size="15" font-weight="800">PINNED</text>
+  <line x1="420" y1="113" x2="686" y2="113" stroke="#283244"/>
+  <rect x="1354" y="101" width="66" height="28" rx="14" fill="#101827" stroke="#263347"/>
+  <text x="1371" y="120" fill="#94a3b8" font-family="Inter,Segoe UI,Arial" font-size="12" font-weight="800">16 tabs</text>
+  <g font-family="Inter,Segoe UI,Arial">
+    <rect x="354" y="148" width="360" height="200" rx="14" fill="#0f1522" stroke="#334155"/>
+    <rect x="354" y="148" width="360" height="2" fill="#8b5cf6"/>
+    <text x="372" y="188" fill="#f8fafc" font-size="17" font-weight="800">AI Tools</text>
+    <rect x="438" y="171" width="44" height="24" rx="12" fill="#4a3311" stroke="#b7791f"/>
+    <text x="459" y="188" fill="#fbbf24" font-size="12" font-weight="800">3</text>
+    <circle cx="648" cy="181" r="16" fill="#111827"/>
+    <text x="642" y="187" fill="#94a3b8" font-size="16">⌄</text>
+    <circle cx="683" cy="181" r="16" fill="#2a1c07" stroke="#b7791f"/>
+    <text x="678" y="187" fill="#f59e0b" font-size="18">×</text>
+    <text x="395" y="230" fill="#e5e7eb" font-size="14" font-weight="700">GitHub Copilot · official docs</text>
+    <text x="395" y="276" fill="#e5e7eb" font-size="14" font-weight="700">ChatGPT</text>
+    <text x="395" y="322" fill="#e5e7eb" font-size="14" font-weight="700">Claude Code notes</text>
+    <rect x="738" y="148" width="360" height="154" rx="14" fill="#0d1a22" stroke="#334155"/>
+    <rect x="738" y="148" width="360" height="2" fill="#f59e0b"/>
+    <text x="756" y="188" fill="#f8fafc" font-size="17" font-weight="800">Search &amp; Research</text>
+    <rect x="887" y="171" width="44" height="24" rx="12" fill="#4a3311" stroke="#b7791f"/>
+    <text x="908" y="188" fill="#fbbf24" font-size="12" font-weight="800">2</text>
+    <text x="784" y="238" fill="#e5e7eb" font-size="14" font-weight="700">Prompt optimization article</text>
+    <text x="784" y="284" fill="#e5e7eb" font-size="14" font-weight="700">Gmail inbox</text>
+    <rect x="1122" y="148" width="294" height="370" rx="14" fill="#0d1a22" stroke="#334155"/>
+    <rect x="1122" y="148" width="294" height="2" fill="#94a3b8"/>
+    <text x="1140" y="188" fill="#f8fafc" font-size="17" font-weight="800">Other</text>
+    <rect x="1191" y="171" width="44" height="24" rx="12" fill="#4a3311" stroke="#b7791f"/>
+    <text x="1212" y="188" fill="#fbbf24" font-size="12" font-weight="800">7</text>
+    <text x="1183" y="238" fill="#e5e7eb" font-size="14" font-weight="700">Telegram Web</text>
+    <text x="1183" y="284" fill="#e5e7eb" font-size="14" font-weight="700">Flow workspace</text>
+    <text x="1183" y="330" fill="#e5e7eb" font-size="14" font-weight="700">Google Labs</text>
+    <text x="1183" y="376" fill="#e5e7eb" font-size="14" font-weight="700">WhatsApp Business</text>
+    <text x="1183" y="422" fill="#e5e7eb" font-size="14" font-weight="700">Image converter</text>
+    <text x="1183" y="468" fill="#e5e7eb" font-size="14" font-weight="700">Loading...</text>
+    <rect x="354" y="372" width="360" height="110" rx="14" fill="#101827" stroke="#334155"/>
+    <rect x="354" y="372" width="360" height="2" fill="#38bdf8"/>
+    <text x="372" y="414" fill="#f8fafc" font-size="17" font-weight="800">Development</text>
+    <rect x="479" y="397" width="44" height="24" rx="12" fill="#4a3311" stroke="#b7791f"/>
+    <text x="500" y="414" fill="#fbbf24" font-size="12" font-weight="800">1</text>
+    <text x="395" y="462" fill="#e5e7eb" font-size="14" font-weight="700">npm install incipit</text>
+    <rect x="738" y="326" width="360" height="156" rx="14" fill="#101827" stroke="#334155"/>
+    <rect x="738" y="326" width="360" height="2" fill="#ec4899"/>
+    <text x="756" y="368" fill="#f8fafc" font-size="17" font-weight="800">Social</text>
+    <rect x="824" y="351" width="44" height="24" rx="12" fill="#4a3311" stroke="#b7791f"/>
+    <text x="845" y="368" fill="#fbbf24" font-size="12" font-weight="800">2</text>
+    <text x="784" y="418" fill="#e5e7eb" font-size="14" font-weight="700">Facebook</text>
+    <text x="784" y="464" fill="#e5e7eb" font-size="14" font-weight="700">X home</text>
+  </g>
+</svg>
