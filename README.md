@@ -12,6 +12,9 @@
 
 ## What Changed In This Update
 
+- Bumped the extension to `v1.1.0`.
+- Added cross-browser support for Chrome, Microsoft Edge, Chromium-based browsers, and Firefox.
+- Added release packaging for Chrome/Edge and Firefox.
 - Added category-based open-tab grouping with automatic rules.
 - Added category and domain view switching.
 - Added tab search for open tabs.
@@ -35,6 +38,15 @@
 - Light and dark themes.
 - Multilingual interface.
 
+## Browser Support
+
+- Google Chrome
+- Microsoft Edge
+- Brave and other Chromium-based browsers
+- Mozilla Firefox 109+
+
+Chrome, Edge, Brave, and Chromium browsers use the `chrome-edge` package. Firefox uses the `firefox` package, which removes the Chrome-only `favicon` permission and adds Gecko metadata.
+
 ## Install Locally
 
 1. Open `chrome://extensions`.
@@ -42,6 +54,30 @@
 3. Click `Load unpacked`.
 4. Select this project folder.
 5. Open a new tab to use `tab-home`.
+
+For Firefox local testing:
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click `Load Temporary Add-on`.
+3. Select the generated Firefox package's `manifest.json`.
+
+## Build Release Packages
+
+Run:
+
+```bash
+node tools/build-release.mjs
+```
+
+This creates:
+
+- `dist/tab-home-v1.1.0/chrome-edge`
+- `dist/tab-home-v1.1.0/firefox`
+
+Zip those folders for browser-store or GitHub release uploads:
+
+- `tab-home-v1.1.0-chrome-edge.zip`
+- `tab-home-v1.1.0-firefox.zip`
 
 ## Configuration Backup
 

@@ -4,7 +4,7 @@
  * Chrome's "always-on" background script for tab-out.
  * Its only job: keep the toolbar badge showing the current open tab count.
  *
- * Since we no longer have a server, we query chrome.tabs directly.
+ * Since we no longer have a server, we query extApi.tabs directly.
  * The badge counts real web tabs (skipping chrome:// and extension pages).
  *
  * Color coding gives a quick at-a-glance health signal:
@@ -12,6 +12,12 @@
  *   Amber  (#b8892e) → 11–20 tabs (getting busy)
  *   Red    (#b35a5a) → 21+ tabs   (time to cull!)
  */
+
+const extApi = globalThis.browser || globalThis.chrome;
+if (!extApi) {
+  throw new Error('tab-home requires a browser extension API.');
+}
+
 
 // ─── Badge updater ────────────────────────────────────────────────────────────
 
@@ -23,7 +29,7 @@
  */
 async function updateBadge() {
   try {
-    const tabs = await chrome.tabs.query({});
+    const tabs = await extApi.tabs.query({});
 
     // Only count actual web pages — skip browser internals and extension pages
     const count = tabs.filter(t => {
@@ -38,7 +44,7 @@ async function updateBadge() {
     }).length;
 
     // Don't show "0" — an empty badge is cleaner
-    await chrome.action.setBadgeText({ text: count > 0 ? String(count) : '' });
+    await extApi.action.setBadgeText({ text: count > 0 ? String(count) : '' });
 
     if (count === 0) return;
 
@@ -52,36 +58,41 @@ async function updateBadge() {
       color = '#b35a5a'; // Red — time to focus and close some tabs
     }
 
-    await chrome.action.setBadgeBackgroundColor({ color });
+    await extApi.action.setBadgeBackgroundColor({ color });
 
   } catch {
     // If something goes wrong, clear the badge rather than show stale data
-    chrome.action.setBadgeText({ text: '' });
+    extApi.action.setBadgeText({ text: '' });
   }
 }
 
 // ─── Event listeners ──────────────────────────────────────────────────────────
 
-// Update badge when the extension is first installed
-chrome.runtime.onInstalled.addListener(() => {
-  updateBadge();
-  // Register the right-click menu items. (Re-registers on every install/upgrade
-  // — that's the recommended pattern for service-worker extensions.)
-  chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({
-      id:       'wolfy-favorite-page',
-      title:    'Add page to tab-home favorites',
-      contexts: ['page'],
-    });
-    chrome.contextMenus.create({
-      id:       'wolfy-favorite-link',
-      title:    'Add link to tab-home favorites',
-      contexts: ['link'],
-    });
+async function registerContextMenus() {
+  try {
+    const result = extApi.contextMenus.removeAll();
+    if (result && typeof result.then === 'function') await result;
+  } catch {}
+
+  extApi.contextMenus.create({
+    id:       'wolfy-favorite-page',
+    title:    'Add page to tab-home favorites',
+    contexts: ['page'],
   });
+  extApi.contextMenus.create({
+    id:       'wolfy-favorite-link',
+    title:    'Add link to tab-home favorites',
+    contexts: ['link'],
+  });
+}
+
+// Update badge when the extension is first installed
+extApi.runtime.onInstalled.addListener(() => {
+  updateBadge();
+  registerContextMenus();
 });
 
-// ─── Right-click handler — save URL to favorites ─────────────────────────────
+// Right-click handler - save URL to favorites
 // Tiny brand-name extractor (mirrors friendlyDomain in app.js for the
 // background-script context, where we don't share helpers).
 function brandFromUrl(url) {
@@ -101,7 +112,7 @@ function brandFromUrl(url) {
   } catch { return url; }
 }
 
-chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+extApi.contextMenus.onClicked.addListener(async (info, tab) => {
   let url;
   if (info.menuItemId === 'wolfy-favorite-page') {
     url = tab && tab.url;
@@ -123,7 +134,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   }
 
   try {
-    const { favorites = [] } = await chrome.storage.local.get('favorites');
+    const { favorites = [] } = await extApi.storage.local.get('favorites');
     if (favorites.some(f => f.url === url)) return;
     // Place at the first free slot — no upper bound.
     const taken = new Set(favorites.map(f => f.slot));
@@ -136,29 +147,29 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       addedAt: new Date().toISOString(),
       slot,
     });
-    await chrome.storage.local.set({ favorites });
+    await extApi.storage.local.set({ favorites });
   } catch (err) {
     console.warn('[wolfy] context menu favorite failed:', err);
   }
 });
 
 // Update badge when Chrome starts up
-chrome.runtime.onStartup.addListener(() => {
+extApi.runtime.onStartup.addListener(() => {
   updateBadge();
 });
 
 // Update badge whenever a tab is opened
-chrome.tabs.onCreated.addListener(() => {
+extApi.tabs.onCreated.addListener(() => {
   updateBadge();
 });
 
 // Update badge whenever a tab is closed
-chrome.tabs.onRemoved.addListener(() => {
+extApi.tabs.onRemoved.addListener(() => {
   updateBadge();
 });
 
 // Update badge when a tab's URL changes (e.g. navigating to/from chrome://)
-chrome.tabs.onUpdated.addListener(() => {
+extApi.tabs.onUpdated.addListener(() => {
   updateBadge();
 });
 

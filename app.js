@@ -3,17 +3,23 @@
 
    This file is the brain of the dashboard. Now that the dashboard
    IS the extension page (not inside an iframe), it can call
-   chrome.tabs and chrome.storage directly — no postMessage bridge needed.
+   extApi.tabs and extApi.storage directly — no postMessage bridge needed.
 
    What this file does:
-   1. Reads open browser tabs directly via chrome.tabs.query()
+   1. Reads open browser tabs directly via extApi.tabs.query()
    2. Groups tabs by domain with a landing pages category
    3. Renders domain cards, banners, and stats
    4. Handles all user actions (close tabs, save for later, focus tab)
-   5. Stores "Saved for Later" tabs in chrome.storage.local (no server)
+   5. Stores "Saved for Later" tabs in extApi.storage.local (no server)
    ================================================================ */
 
 'use strict';
+
+const extApi = globalThis.browser || globalThis.chrome;
+if (!extApi) {
+  throw new Error('tab-home requires a browser extension API.');
+}
+const USE_CHROME_FAVICON_CACHE = extApi === globalThis.chrome;
 
 
 /* No hard cap on favorites. The favorites column scrolls when content
@@ -616,7 +622,7 @@ function t(key, ...args) {
 
 async function loadLang() {
   try {
-    const { lang } = await chrome.storage.local.get('lang');
+    const { lang } = await extApi.storage.local.get('lang');
     if (LANG_ORDER.includes(lang)) currentLang = lang;
   } catch {}
 }
@@ -624,7 +630,7 @@ async function loadLang() {
 async function saveLang(lang) {
   if (!LANG_ORDER.includes(lang)) return;
   currentLang = lang;
-  try { await chrome.storage.local.set({ lang }); } catch {}
+  try { await extApi.storage.local.set({ lang }); } catch {}
 }
 
 function nextLang() {
@@ -634,14 +640,14 @@ function nextLang() {
 
 
 /* ----------------------------------------------------------------
-   THEME — 'light' or 'dark', stored in chrome.storage.local
+   THEME — 'light' or 'dark', stored in extApi.storage.local
    ---------------------------------------------------------------- */
 const ICON_SUN  = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>`;
 const ICON_MOON = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>`;
 
 async function loadTheme() {
   try {
-    const { theme } = await chrome.storage.local.get('theme');
+    const { theme } = await extApi.storage.local.get('theme');
     const t = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.dataset.theme = t;
   } catch {
@@ -662,7 +668,7 @@ async function toggleTheme() {
   const next = cur === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
   paintThemeToggle();
-  try { await chrome.storage.local.set({ theme: next }); } catch {}
+  try { await extApi.storage.local.set({ theme: next }); } catch {}
 }
 
 
@@ -676,7 +682,7 @@ let categoryOverrides = {};
 
 async function loadOpenTabsViewMode() {
   try {
-    const { openTabsView } = await chrome.storage.local.get('openTabsView');
+    const { openTabsView } = await extApi.storage.local.get('openTabsView');
     openTabsViewMode = openTabsView === 'domain' ? 'domain' : 'category';
   } catch {
     openTabsViewMode = 'category';
@@ -687,12 +693,12 @@ async function loadOpenTabsViewMode() {
 async function saveOpenTabsViewMode(mode) {
   openTabsViewMode = mode === 'domain' ? 'domain' : 'category';
   paintOpenTabsViewToggle();
-  try { await chrome.storage.local.set({ openTabsView: openTabsViewMode }); } catch {}
+  try { await extApi.storage.local.set({ openTabsView: openTabsViewMode }); } catch {}
 }
 
 async function loadCollapsedGroupIds() {
   try {
-    const { collapsedTabGroups = [] } = await chrome.storage.local.get('collapsedTabGroups');
+    const { collapsedTabGroups = [] } = await extApi.storage.local.get('collapsedTabGroups');
     collapsedGroupIds = new Set(Array.isArray(collapsedTabGroups) ? collapsedTabGroups : []);
   } catch {
     collapsedGroupIds = new Set();
@@ -700,12 +706,12 @@ async function loadCollapsedGroupIds() {
 }
 
 async function saveCollapsedGroupIds() {
-  try { await chrome.storage.local.set({ collapsedTabGroups: [...collapsedGroupIds] }); } catch {}
+  try { await extApi.storage.local.set({ collapsedTabGroups: [...collapsedGroupIds] }); } catch {}
 }
 
 async function loadCategoryOverrides() {
   try {
-    const { tabCategoryOverrides = {} } = await chrome.storage.local.get('tabCategoryOverrides');
+    const { tabCategoryOverrides = {} } = await extApi.storage.local.get('tabCategoryOverrides');
     categoryOverrides = tabCategoryOverrides && typeof tabCategoryOverrides === 'object' ? tabCategoryOverrides : {};
   } catch {
     categoryOverrides = {};
@@ -713,7 +719,7 @@ async function loadCategoryOverrides() {
 }
 
 async function saveCategoryOverrides() {
-  try { await chrome.storage.local.set({ tabCategoryOverrides: categoryOverrides }); } catch {}
+  try { await extApi.storage.local.set({ tabCategoryOverrides: categoryOverrides }); } catch {}
 }
 
 function paintOpenTabsViewToggle() {
@@ -807,7 +813,7 @@ function applyStaticI18n() {
    CHROME TABS — Direct API Access
 
    Since this page IS the extension's new tab page, it has full
-   access to chrome.tabs and chrome.storage. No middleman needed.
+   access to extApi.tabs and extApi.storage. No middleman needed.
    ---------------------------------------------------------------- */
 
 // All open tabs — populated by fetchOpenTabs()
@@ -821,11 +827,11 @@ let openTabs = [];
  */
 async function fetchOpenTabs() {
   try {
-    const extensionId = chrome.runtime.id;
+    const extensionId = extApi.runtime.id;
     // The new URL for this page is now index.html (not newtab.html)
     const newtabUrl = `chrome-extension://${extensionId}/index.html`;
 
-    const tabs = await chrome.tabs.query({});
+    const tabs = await extApi.tabs.query({});
     openTabs = tabs.map(t => ({
       id:           t.id,
       url:          t.url,
@@ -842,7 +848,7 @@ async function fetchOpenTabs() {
       isTabOut: t.url === newtabUrl || t.url === 'chrome://newtab/',
     }));
   } catch {
-    // chrome.tabs API unavailable (shouldn't happen in an extension page)
+    // extApi.tabs API unavailable (shouldn't happen in an extension page)
     openTabs = [];
   }
 }
@@ -871,7 +877,7 @@ async function closeTabsByUrls(urls) {
     }
   }
 
-  const allTabs = await chrome.tabs.query({});
+  const allTabs = await extApi.tabs.query({});
   const toClose = allTabs
     .filter(tab => {
       const tabUrl = tab.url || '';
@@ -883,7 +889,7 @@ async function closeTabsByUrls(urls) {
     })
     .map(tab => tab.id);
 
-  if (toClose.length > 0) await chrome.tabs.remove(toClose);
+  if (toClose.length > 0) await extApi.tabs.remove(toClose);
   await fetchOpenTabs();
 }
 
@@ -896,9 +902,9 @@ async function closeTabsByUrls(urls) {
 async function closeTabsExact(urls) {
   if (!urls || urls.length === 0) return;
   const urlSet = new Set(urls);
-  const allTabs = await chrome.tabs.query({});
+  const allTabs = await extApi.tabs.query({});
   const toClose = allTabs.filter(t => urlSet.has(t.url)).map(t => t.id);
-  if (toClose.length > 0) await chrome.tabs.remove(toClose);
+  if (toClose.length > 0) await extApi.tabs.remove(toClose);
   await fetchOpenTabs();
 }
 
@@ -910,8 +916,8 @@ async function closeTabsExact(urls) {
  */
 async function focusTab(url) {
   if (!url) return;
-  const allTabs = await chrome.tabs.query({});
-  const currentWindow = await chrome.windows.getCurrent();
+  const allTabs = await extApi.tabs.query({});
+  const currentWindow = await extApi.windows.getCurrent();
 
   // Try exact URL match first
   let matches = allTabs.filter(t => t.url === url);
@@ -931,8 +937,8 @@ async function focusTab(url) {
 
   // Prefer a match in a different window so it actually switches windows
   const match = matches.find(t => t.windowId !== currentWindow.id) || matches[0];
-  await chrome.tabs.update(match.id, { active: true });
-  await chrome.windows.update(match.windowId, { focused: true });
+  await extApi.tabs.update(match.id, { active: true });
+  await extApi.windows.update(match.windowId, { focused: true });
 }
 
 /**
@@ -943,7 +949,7 @@ async function focusTab(url) {
  * keepOne=false → close all copies.
  */
 async function closeDuplicateTabs(urls, keepOne = true) {
-  const allTabs = await chrome.tabs.query({});
+  const allTabs = await extApi.tabs.query({});
   const toClose = [];
 
   for (const url of urls) {
@@ -958,7 +964,7 @@ async function closeDuplicateTabs(urls, keepOne = true) {
     }
   }
 
-  if (toClose.length > 0) await chrome.tabs.remove(toClose);
+  if (toClose.length > 0) await extApi.tabs.remove(toClose);
   await fetchOpenTabs();
 }
 
@@ -968,11 +974,11 @@ async function closeDuplicateTabs(urls, keepOne = true) {
  * Closes all duplicate tab-out new-tab pages except the current one.
  */
 async function closeTabOutDupes() {
-  const extensionId = chrome.runtime.id;
+  const extensionId = extApi.runtime.id;
   const newtabUrl = `chrome-extension://${extensionId}/index.html`;
 
-  const allTabs = await chrome.tabs.query({});
-  const currentWindow = await chrome.windows.getCurrent();
+  const allTabs = await extApi.tabs.query({});
+  const currentWindow = await extApi.windows.getCurrent();
   const tabOutTabs = allTabs.filter(t =>
     t.url === newtabUrl || t.url === 'chrome://newtab/'
   );
@@ -986,13 +992,13 @@ async function closeTabOutDupes() {
     tabOutTabs.find(t => t.active) ||
     tabOutTabs[0];
   const toClose = tabOutTabs.filter(t => t.id !== keep.id).map(t => t.id);
-  if (toClose.length > 0) await chrome.tabs.remove(toClose);
+  if (toClose.length > 0) await extApi.tabs.remove(toClose);
   await fetchOpenTabs();
 }
 
 
 /* ----------------------------------------------------------------
-   LONG-TERM FAVORITES — chrome.storage.local
+   LONG-TERM FAVORITES — extApi.storage.local
 
    Stored under the "favorites" key. Permanent bookmarks the user
    wants one-click access to.
@@ -1018,7 +1024,7 @@ async function closeTabOutDupes() {
    their slot index. */
 
 async function getFavorites() {
-  const { favorites = [] } = await chrome.storage.local.get('favorites');
+  const { favorites = [] } = await extApi.storage.local.get('favorites');
   return favorites
     .filter(f => f && f.type !== 'folder' && f.url)
     .map(({ type, parentId, ...rest }) => rest);
@@ -1054,7 +1060,7 @@ async function addFavorite(url, title, customLogo = null) {
   };
   if (customLogo) fav.customLogo = customLogo;
   favorites.push(fav);
-  await chrome.storage.local.set({ favorites });
+  await extApi.storage.local.set({ favorites });
   return true;
 }
 
@@ -1073,7 +1079,7 @@ async function setFavoriteSlot(id, newSlot) {
   const occupant = favorites.find(f => f.slot === newSlot);
   if (occupant) occupant.slot = dragged.slot;
   dragged.slot = newSlot;
-  await chrome.storage.local.set({ favorites });
+  await extApi.storage.local.set({ favorites });
 }
 
 /**
@@ -1085,7 +1091,7 @@ async function setFavoriteSlot(id, newSlot) {
  * Idempotent.
  */
 async function migrateAwayFromFolders() {
-  const { favorites: raw = [] } = await chrome.storage.local.get('favorites');
+  const { favorites: raw = [] } = await extApi.storage.local.get('favorites');
   if (!raw.length) return;
 
   const before = JSON.stringify(raw);
@@ -1114,7 +1120,7 @@ async function migrateAwayFromFolders() {
   const final = cleaned;
 
   if (JSON.stringify(final) !== before) {
-    await chrome.storage.local.set({ favorites: final });
+    await extApi.storage.local.set({ favorites: final });
   }
 }
 
@@ -1132,13 +1138,13 @@ async function updateFavorite(id, fields) {
     if (k === 'customLogo' && v === null) delete fav.customLogo;
     else fav[k] = v;
   }
-  await chrome.storage.local.set({ favorites });
+  await extApi.storage.local.set({ favorites });
 }
 
 async function removeFavorite(id) {
   const favorites = await getFavorites();
   const next = favorites.filter(f => f.id !== id);
-  await chrome.storage.local.set({ favorites: next });
+  await extApi.storage.local.set({ favorites: next });
 }
 
 async function isFavorited(url) {
@@ -1566,9 +1572,15 @@ function smartTitle(title, url) {
 function getFaviconUrl(pageUrl, size = 64) {
   if (!pageUrl) return '';
   try {
-    const u = new URL(chrome.runtime.getURL('/_favicon/'));
-    u.searchParams.set('pageUrl', pageUrl);
-    u.searchParams.set('size', String(size));
+    if (USE_CHROME_FAVICON_CACHE) {
+      const u = new URL(extApi.runtime.getURL('/_favicon/'));
+      u.searchParams.set('pageUrl', pageUrl);
+      u.searchParams.set('size', String(size));
+      return u.toString();
+    }
+    const u = new URL('https://www.google.com/s2/favicons');
+    u.searchParams.set('domain_url', pageUrl);
+    u.searchParams.set('sz', String(size));
     return u.toString();
   } catch {
     return '';
@@ -1799,7 +1811,7 @@ function sanitizeConfig(raw) {
 }
 
 async function exportConfig() {
-  const data = await chrome.storage.local.get(CONFIG_KEYS);
+  const data = await extApi.storage.local.get(CONFIG_KEYS);
   const payload = {
     app: 'tab-home',
     version: 1,
@@ -1840,8 +1852,8 @@ async function importConfigFromFile(file) {
   });
   if (!ok) return;
 
-  await chrome.storage.local.remove(CONFIG_KEYS);
-  await chrome.storage.local.set(clean);
+  await extApi.storage.local.remove(CONFIG_KEYS);
+  await extApi.storage.local.set(clean);
   currentLang = LANG_ORDER.includes(clean.lang) ? clean.lang : 'en';
   openTabsViewMode = clean.openTabsView === 'domain' ? 'domain' : 'category';
   collapsedGroupIds = new Set(clean.collapsedTabGroups || []);
@@ -1885,7 +1897,7 @@ async function flushIconWrites() {
   const writes = _pendingIconWrites;
   if (writes.size === 0) return;
   _pendingIconWrites = new Map();
-  const { favorites = [] } = await chrome.storage.local.get('favorites');
+  const { favorites = [] } = await extApi.storage.local.get('favorites');
   let modified = false;
   for (const [favId, url] of writes) {
     const fav = favorites.find(f => f.id === favId);
@@ -1896,7 +1908,7 @@ async function flushIconWrites() {
   }
   if (!modified) return;
   _suppressFavReRender = true;
-  await chrome.storage.local.set({ favorites });
+  await extApi.storage.local.set({ favorites });
   setTimeout(() => { _suppressFavReRender = false; }, 200);
 }
 
@@ -2255,7 +2267,7 @@ function renderFavoriteItem(fav) {
  *
  * The main render function:
  * 1. Paints greeting + date
- * 2. Fetches open tabs via chrome.tabs.query()
+ * 2. Fetches open tabs via extApi.tabs.query()
  * 3. Groups tabs by domain (with landing pages pulled out to their own group)
  * 4. Renders domain cards
  * 5. Updates footer stats
@@ -2777,9 +2789,9 @@ document.addEventListener('click', async (e) => {
     const tabId = parseInt(actionEl.dataset.tabId, 10);
     if (!Number.isNaN(tabId)) {
       try {
-        const tab = await chrome.tabs.get(tabId);
-        await chrome.tabs.update(tabId, { active: true });
-        await chrome.windows.update(tab.windowId, { focused: true });
+        const tab = await extApi.tabs.get(tabId);
+        await extApi.tabs.update(tabId, { active: true });
+        await extApi.windows.update(tab.windowId, { focused: true });
         return;
       } catch { /* tab gone — fall through to URL fallback */ }
     }
@@ -2796,7 +2808,7 @@ document.addEventListener('click', async (e) => {
 
     // Close THIS exact tab — using its id, not URL (multiple tabs may
     // share the same URL but represent different open windows).
-    try { await chrome.tabs.remove(tabId); } catch {}
+    try { await extApi.tabs.remove(tabId); } catch {}
     await fetchOpenTabs();
 
     playCloseSound();
@@ -2836,9 +2848,9 @@ document.addEventListener('click', async (e) => {
     const tabId = parseInt(actionEl.dataset.tabId, 10);
     if (Number.isNaN(tabId)) return;
     let tab;
-    try { tab = await chrome.tabs.get(tabId); } catch { return; }
+    try { tab = await extApi.tabs.get(tabId); } catch { return; }
     const newPinned = !tab.pinned;
-    await chrome.tabs.update(tabId, { pinned: newPinned });
+    await extApi.tabs.update(tabId, { pinned: newPinned });
     // Optimistic UI: flip the active class + tooltip. CSS handles the fill.
     // The live re-render listener will refresh the cards in full right after.
     actionEl.classList.toggle('active', newPinned);
@@ -2859,7 +2871,7 @@ document.addEventListener('click', async (e) => {
     // existing in the other section (pinned/unpinned).
     const tabIds = group.tabs.map(t => t.id).filter(Boolean);
     if (tabIds.length > 0) {
-      try { await chrome.tabs.remove(tabIds); } catch {}
+      try { await extApi.tabs.remove(tabIds); } catch {}
       await fetchOpenTabs();
     }
 
@@ -2892,7 +2904,7 @@ document.addEventListener('click', async (e) => {
     const chipId = chip ? parseInt(chip.dataset.tabId, 10) : NaN;
     if (!url) return;
 
-    const allTabs   = await chrome.tabs.query({});
+    const allTabs   = await extApi.tabs.query({});
     const sourceTab = !Number.isNaN(chipId) ? allTabs.find(t => t.id === chipId) : null;
     const wantPinned = sourceTab ? !!sourceTab.pinned : false;
     const matching = allTabs.filter(t => t.url === url && !!t.pinned === wantPinned);
@@ -2901,7 +2913,7 @@ document.addEventListener('click', async (e) => {
     // Keep the active match if any, else the first; close the rest.
     const keep = matching.find(t => t.active) || matching[0];
     const toClose = matching.filter(t => t.id !== keep.id).map(t => t.id);
-    if (toClose.length > 0) await chrome.tabs.remove(toClose);
+    if (toClose.length > 0) await extApi.tabs.remove(toClose);
     await fetchOpenTabs();
 
     playCloseSound();
@@ -2920,7 +2932,7 @@ document.addEventListener('click', async (e) => {
       .map(t => t.id)
       .filter(Boolean);
     if (tabIds.length > 0) {
-      try { await chrome.tabs.remove(tabIds); } catch {}
+      try { await extApi.tabs.remove(tabIds); } catch {}
       await fetchOpenTabs();
     }
     playCloseSound();
@@ -3117,7 +3129,7 @@ document.addEventListener('keydown', (e) => {
  * Downscale an image blob to fit within `maxSize × maxSize` using a canvas,
  * exporting as a PNG data URL. Preserves transparency. Never upscales —
  * a 100×100 image stays 100×100. Output is typically a few KB regardless
- * of input size, which is what keeps chrome.storage.local from filling up.
+ * of input size, which is what keeps extApi.storage.local from filling up.
  */
 function compressImage(blob, maxSize = 256) {
   return new Promise((resolve, reject) => {
@@ -3269,7 +3281,7 @@ document.addEventListener('submit', async (e) => {
       showToast(t('addedToFavorites'));
     }
   } catch (err) {
-    // Most likely cause: chrome.storage.local quota exceeded.
+    // Most likely cause: extApi.storage.local quota exceeded.
     console.error('[wolfy] save favorite failed:', err);
     showToast(t('saveFailed'));
     return;
@@ -3361,7 +3373,7 @@ document.addEventListener('drop', async (e) => {
       const tmp = a.slot;
       a.slot = b.slot;
       b.slot = tmp;
-      await chrome.storage.local.set({ favorites });
+      await extApi.storage.local.set({ favorites });
       await renderFavoritesColumn();
     }
     return;
@@ -3400,24 +3412,24 @@ function scheduleLiveRerender() {
   }, 150);
 }
 
-if (chrome.tabs && chrome.tabs.onCreated) {
-  chrome.tabs.onCreated.addListener(scheduleLiveRerender);
-  chrome.tabs.onRemoved.addListener(scheduleLiveRerender);
-  chrome.tabs.onUpdated.addListener((_id, changeInfo) => {
+if (extApi.tabs && extApi.tabs.onCreated) {
+  extApi.tabs.onCreated.addListener(scheduleLiveRerender);
+  extApi.tabs.onRemoved.addListener(scheduleLiveRerender);
+  extApi.tabs.onUpdated.addListener((_id, changeInfo) => {
     // Re-render only on URL/title/pin changes; skip per-keystroke status flips
     if (changeInfo.url || changeInfo.title || 'pinned' in changeInfo) {
       scheduleLiveRerender();
     }
   });
-  chrome.tabs.onMoved.addListener(scheduleLiveRerender);
+  extApi.tabs.onMoved.addListener(scheduleLiveRerender);
   // Switching tabs updates lastAccessed → re-sort by recency
-  if (chrome.tabs.onActivated) chrome.tabs.onActivated.addListener(scheduleLiveRerender);
+  if (extApi.tabs.onActivated) extApi.tabs.onActivated.addListener(scheduleLiveRerender);
 }
 
 // Storage changes can come from another context (e.g. right-click menu in
 // background.js adds a favorite) — re-render so the page stays in sync.
-if (chrome.storage && chrome.storage.onChanged) {
-  chrome.storage.onChanged.addListener((changes, area) => {
+if (extApi.storage && extApi.storage.onChanged) {
+  extApi.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
     if (!changes.favorites) return;
     if (_suppressFavReRender) return;   // local iconUrl batch write — skip
