@@ -16,10 +16,10 @@ A personal new-tab dashboard for favorites, open tabs, and browser workflow clea
 
 | Browser | Package | Status |
 | --- | --- | --- |
-| Google Chrome | `tab-home-v1.1.1-chrome-edge.zip` | Supported |
-| Microsoft Edge | `tab-home-v1.1.1-chrome-edge.zip` | Supported |
-| Brave / Chromium browsers | `tab-home-v1.1.1-chrome-edge.zip` | Supported |
-| Mozilla Firefox 109+ | `tab-home-v1.1.1-firefox.zip` | Supported |
+| Google Chrome | `tab-home-v1.1.2-chrome-edge.zip` | Supported |
+| Microsoft Edge | `tab-home-v1.1.2-chrome-edge.zip` | Supported |
+| Brave / Chromium browsers | `tab-home-v1.1.2-chrome-edge.zip` | Supported |
+| Mozilla Firefox 109+ | `tab-home-v1.1.2-firefox.zip` | Supported |
 
 Chrome, Edge, Brave, and other Chromium browsers use the same package. Firefox uses a separate package because it needs a Firefox-safe manifest.
 
@@ -27,8 +27,8 @@ Chrome, Edge, Brave, and other Chromium browsers use the same package. Firefox u
 
 Download the package that matches your browser from the repository:
 
-- [Chrome / Edge package](dist/tab-home-v1.1.1-chrome-edge.zip)
-- [Firefox package](dist/tab-home-v1.1.1-firefox.zip)
+- [Chrome / Edge package](dist/tab-home-v1.1.2-chrome-edge.zip)
+- [Firefox package](dist/tab-home-v1.1.2-firefox.zip)
 
 Or open the latest GitHub release:
 
@@ -36,7 +36,7 @@ Or open the latest GitHub release:
 
 ## Install On Chrome, Edge, Brave, Or Chromium
 
-1. Download `tab-home-v1.1.1-chrome-edge.zip`.
+1. Download `tab-home-v1.1.2-chrome-edge.zip`.
 2. Unzip it to a folder you will keep on your computer.
 3. Open your browser's extension page:
    - Chrome: `chrome://extensions`
@@ -53,7 +53,7 @@ Important: keep the unzipped folder in place. If you move or delete that folder,
 
 Temporary local install:
 
-1. Download `tab-home-v1.1.1-firefox.zip`.
+1. Download `tab-home-v1.1.2-firefox.zip`.
 2. Unzip it to a folder.
 3. Open `about:debugging#/runtime/this-firefox`.
 4. Click `Load Temporary Add-on`.
@@ -118,15 +118,22 @@ node tools/build-release.mjs
 
 The build script creates:
 
-- `dist/tab-home-v1.1.1/chrome-edge`
-- `dist/tab-home-v1.1.1/firefox`
+- `dist/tab-home-v1.1.2/chrome-edge`
+- `dist/tab-home-v1.1.2/firefox`
 
 Create zip packages:
 
 ```powershell
-Compress-Archive -Path dist\tab-home-v1.1.1\chrome-edge\* -DestinationPath dist\tab-home-v1.1.1-chrome-edge.zip
-Compress-Archive -Path dist\tab-home-v1.1.1\firefox\* -DestinationPath dist\tab-home-v1.1.1-firefox.zip
+Compress-Archive -Path dist\tab-home-v1.1.2\chrome-edge\* -DestinationPath dist\tab-home-v1.1.2-chrome-edge.zip
+Compress-Archive -Path dist\tab-home-v1.1.2\firefox\* -DestinationPath dist\tab-home-v1.1.2-firefox.zip
 ```
+
+## v1.1.2 Update Summary
+
+- Improved favorite icon sharpness.
+- Added higher-resolution favicon fallback sources.
+- Automatically refreshes previously cached low-resolution favorite icons.
+- Changed favorite icon rendering from crop-fill to contain-fit to avoid scaling artifacts.
 
 ## v1.1.1 Update Summary
 

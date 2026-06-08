@@ -20,6 +20,7 @@ if (!extApi) {
   throw new Error('tab-home requires a browser extension API.');
 }
 const USE_CHROME_FAVICON_CACHE = extApi === globalThis.chrome;
+const MIN_FAVORITE_ICON_PIXELS = 64;
 
 
 /* No hard cap on favorites. The favorites column scrolls when content
@@ -1587,6 +1588,18 @@ function getFaviconUrl(pageUrl, size = 64) {
   }
 }
 
+function getGoogleFaviconUrl(pageUrl, size = 128) {
+  if (!pageUrl) return '';
+  try {
+    const u = new URL('https://www.google.com/s2/favicons');
+    u.searchParams.set('domain_url', pageUrl);
+    u.searchParams.set('sz', String(size));
+    return u.toString();
+  } catch {
+    return '';
+  }
+}
+
 /**
  * High-quality favicon fallback chain.
  *  1. apple-touch-icon.png            — typically 180–512px, beautiful
@@ -1601,11 +1614,12 @@ function getFaviconFallbackChain(pageUrl, size = 128) {
   if (!pageUrl) return [];
   let origin = '';
   try { origin = new URL(pageUrl).origin; } catch { return []; }
-  return [
+  return [...new Set([
     `${origin}/apple-touch-icon.png`,
     `${origin}/apple-touch-icon-precomposed.png`,
+    getGoogleFaviconUrl(pageUrl, size),
     getFaviconUrl(pageUrl, size),
-  ].filter(Boolean);
+  ].filter(Boolean))];
 }
 
 
@@ -1878,16 +1892,22 @@ async function importConfigFromFile(file) {
 document.addEventListener('error', (e) => {
   const img = e.target;
   if (!(img instanceof HTMLImageElement)) return;
-  if (!img.dataset || typeof img.dataset.fallback !== 'string') return;
-  const list = img.dataset.fallback.split('|').filter(Boolean);
-  if (list.length === 0) {
+  if (!img.dataset) return;
+  if (!advanceImageFallback(img, 'fallback') && !advanceImageFallback(img, 'refreshFallback')) {
     img.style.display = 'none';
-    return;
   }
-  const next = list.shift();
-  img.dataset.fallback = list.join('|');
-  img.src = next;
 }, true);
+
+function advanceImageFallback(img, key = 'fallback') {
+  if (!img.dataset || typeof img.dataset[key] !== 'string') return false;
+  const list = img.dataset[key].split('|').filter(Boolean);
+  if (list.length === 0) return false;
+  const next = list.shift();
+  img.dataset[key] = list.join('|');
+  img.dataset.resolved = '0';
+  img.src = next;
+  return true;
+}
 
 /* ----------------------------------------------------------------
    ICON RESOLUTION CACHE — once an image loads successfully, persist
@@ -1932,6 +1952,9 @@ document.addEventListener('load', (e) => {
   if (!img.classList.contains('favorite-favicon')) return;
   const favId = img.dataset.favId;
   if (!favId) return;
+  const isLowResolution = img.naturalWidth > 0 && img.naturalWidth < MIN_FAVORITE_ICON_PIXELS;
+  if (isLowResolution && advanceImageFallback(img, 'refreshFallback')) return;
+  if (isLowResolution && advanceImageFallback(img, 'fallback')) return;
   if (img.dataset.resolved === '1') return;   // already cached
   const finalUrl = img.currentSrc || img.src;
   if (!finalUrl) return;
@@ -2243,13 +2266,18 @@ function renderFavoriteItem(fav) {
     const safe       = fav.iconUrl.replace(/"/g, '&quot;');
     const isBinary   = fav.iconUrl.startsWith('data:');
     const resolved   = isBinary ? 'data-resolved="1"' : '';
-    imgHtml = `<img class="favorite-favicon" src="${safe}" data-fav-id="${fav.id}" ${resolved} alt="">`;
+    const refreshChain = getFaviconFallbackChain(fav.url, 256)
+      .filter(url => url !== fav.iconUrl)
+      .join('|')
+      .replace(/"/g, '&quot;');
+    const refreshAttr = refreshChain ? `data-refresh-fallback="${refreshChain}"` : '';
+    imgHtml = `<img class="favorite-favicon" src="${safe}" data-fav-id="${fav.id}" data-fav-url="${safeUrl}" ${refreshAttr} ${resolved} alt="">`;
   } else {
-    const chain = getFaviconFallbackChain(fav.url, 128);
+    const chain = getFaviconFallbackChain(fav.url, 256);
     if (chain.length > 0) {
       const primary  = chain[0].replace(/"/g, '&quot;');
       const fallback = chain.slice(1).join('|').replace(/"/g, '&quot;');
-      imgHtml = `<img class="favorite-favicon" src="${primary}" data-fallback="${fallback}" data-fav-id="${fav.id}" alt="">`;
+      imgHtml = `<img class="favorite-favicon" src="${primary}" data-fallback="${fallback}" data-fav-id="${fav.id}" data-fav-url="${safeUrl}" alt="">`;
     }
   }
 
