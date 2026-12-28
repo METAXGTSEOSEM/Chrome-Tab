@@ -90,6 +90,7 @@ Supported languages:
 | French | `fr` |
 
 ## Configuration Backup
+Before importing a configuration file, export your current settings as a backup.
 
 Use `Import/export` in the top-right toolbar, or open the category settings panel.
 
