@@ -4,13 +4,34 @@ A personal new-tab dashboard for favorites, open tabs, and browser workflow clea
 
 `tab-home` replaces the default new tab page with a focused dashboard. It keeps long-term favorites on the left, groups currently open tabs by category or domain, and lets you export/import your local configuration.
 
-## Screenshots
+## Interface Preview
 
-![Dashboard overview](assets/ui-1.svg)
+### Dashboard
 
-![Category settings and import/export](assets/ui-2.svg)
+Favorites and open tabs in one place, with category-based grouping.
 
-![Multilingual category workflow](assets/ui-3.svg)
+![tab-home dashboard with favorites and grouped browser tabs](assets/ui-1.svg)
+
+<details>
+<summary><strong>Category settings and configuration backup</strong></summary>
+
+Assign websites to categories and export or import your local configuration.
+
+![Category settings with configuration export and import controls](assets/ui-2.svg)
+
+</details>
+
+<details>
+<summary><strong>Multilingual interface</strong></summary>
+
+Language options include Chinese, English, Spanish, Korean, Japanese,
+Russian, German, and French.
+
+![Overview of supported languages and multilingual category settings](assets/ui-3.svg)
+
+</details>
+
+*Illustrative interface previews. Refer to the installed extension for the current UI.*
 
 ## Browser Support
 
