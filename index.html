@@ -113,6 +113,7 @@
         </div>
       </div>
     </section>
+    <nav class="quick-launch" id="quickLaunch" aria-label="Quick links"></nav>
   <div class="dashboard-columns" id="dashboardColumns">
 
     <!-- LEFT COLUMN: Long-term favorites -->
@@ -290,6 +291,20 @@
     </section>
   </section>
 </div>
+<dialog id="quickLaunchDialog" class="quick-launch-dialog" aria-labelledby="quickLaunchDialogTitle">
+  <form id="quickLaunchForm">
+    <h2 id="quickLaunchDialogTitle">Add custom link</h2>
+    <label for="quickLaunchName" id="quickLaunchNameLabel">Name</label>
+    <input id="quickLaunchName" class="favorites-form-input" maxlength="50" required autocomplete="off">
+    <label for="quickLaunchUrl" id="quickLaunchUrlLabel">URL</label>
+    <input id="quickLaunchUrl" class="favorites-form-input" type="url" maxlength="2048" placeholder="https://..." required autocomplete="url">
+    <p id="quickLaunchError" class="quick-launch-error" role="alert" hidden></p>
+    <div class="quick-launch-form-actions">
+      <button type="button" class="action-btn" id="quickLaunchCancel">Cancel</button>
+      <button type="submit" class="action-btn quick-launch-save" id="quickLaunchSave">Save</button>
+    </div>
+  </form>
+</dialog>
 <script src="scripts/i18n-settings.js"></script>
 <script src="scripts/tabs.js"></script>
 <script src="scripts/favorites.js"></script>
@@ -298,6 +313,7 @@
 <script src="scripts/icon-cache.js"></script>
 <script src="scripts/dashboard.js"></script>
 <script src="scripts/workspaces.js"></script>
+<script src="scripts/quick-launch.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

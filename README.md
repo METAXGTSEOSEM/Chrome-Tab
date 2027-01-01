@@ -30,6 +30,7 @@ Most tab managers help you find a tab. `tab-home` is designed to help you **retu
 
 ## Core features
 
+- **Quick links** — Open search engines, social networks and AI tools from three dropdown menus. Add, edit or remove your own links in any group; custom links are stored locally and included in configuration exports.
 - **Favorites** — Add a URL directly or star an open tab. Upload a custom logo or use automatic favicon resolution.
 - **Open-tab workspace** — Separate pinned tabs, group regular tabs by smart category or domain, search by title/URL, and collapse groups.
 - **Manual categories** — Override a domain's automatic category when your workflow needs a different grouping.
@@ -50,6 +51,12 @@ The screenshots below use demo tabs and favorites. They are current UI captures 
   <img src="assets/dashboard-dark.png" width="49%" alt="Dark tab-home dashboard">
   <img src="assets/dashboard-light.png" width="49%" alt="Light tab-home dashboard">
 </p>
+</details>
+
+<details>
+<summary><strong>Quick links · search, social and AI</strong></summary>
+<br>
+<img src="assets/quick-launch.png" alt="Search dropdown with one-click sites and an add custom link action">
 </details>
 
 <details>

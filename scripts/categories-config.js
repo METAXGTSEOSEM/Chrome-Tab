@@ -181,6 +181,7 @@ const CONFIG_KEYS = [
   'openTabsView',
   'collapsedTabGroups',
   'tabCategoryOverrides',
+  'customQuickLinks',
 ];
 
 function sanitizeConfig(raw) {
@@ -188,6 +189,7 @@ function sanitizeConfig(raw) {
   const source = raw.data && typeof raw.data === 'object' ? raw.data : raw;
   const clean = {};
   if (Array.isArray(source.workspaces)) clean.workspaces = sanitizeWorkspaces(source.workspaces);
+  if (Array.isArray(source.customQuickLinks)) clean.customQuickLinks = sanitizeQuickLinks(source.customQuickLinks);
 
   if (Array.isArray(source.favorites)) {
     clean.favorites = source.favorites.map(sanitizeFavorite).filter(Boolean);
@@ -257,6 +259,7 @@ async function importConfigFromFile(file) {
   openTabsViewMode = clean.openTabsView === 'domain' ? 'domain' : 'category';
   collapsedGroupIds = new Set(clean.collapsedTabGroups || []);
   categoryOverrides = clean.tabCategoryOverrides || {};
+  customQuickLinks = clean.customQuickLinks || [];
   document.documentElement.dataset.theme = clean.theme === 'dark' ? 'dark' : 'light';
   paintThemeToggle();
   applyStaticI18n();

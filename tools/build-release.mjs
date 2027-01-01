@@ -42,6 +42,7 @@ const sharedFiles = [
   'scripts/icon-cache.js',
   'scripts/dashboard.js',
   'scripts/workspaces.js',
+  'scripts/quick-launch.js',
   'style.css',
   'background.js',
   'icons/icon16.png',

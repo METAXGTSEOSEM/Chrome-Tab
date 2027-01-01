@@ -391,6 +391,131 @@ footer { display: flex; justify-content: flex-end; padding-block: 12px; margin-t
   .stat-icon { display: none; }
 }
 
+.quick-launch {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  padding-block: 16px 2px;
+}
+
+.quick-launch-group { position: relative; flex: 0 1 168px; min-width: 0; }
+.quick-launch-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid var(--panel-border);
+  border-radius: 11px;
+  background: var(--field-bg);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.quick-launch-trigger::-webkit-details-marker { display: none; }
+.quick-launch-trigger:hover, .quick-launch-group[open] .quick-launch-trigger {
+  border-color: var(--accent);
+  background: var(--chip-hover);
+}
+.quick-launch-trigger svg { width: 17px; height: 17px; color: var(--accent); }
+.quick-launch-trigger .quick-launch-chevron { width: 14px; height: 14px; margin-left: auto; color: var(--muted); transition: transform .18s; }
+.quick-launch-group[open] .quick-launch-chevron { transform: rotate(180deg); }
+.quick-launch-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(280px, calc(100vw - 32px));
+  padding: 6px;
+  border: 1px solid var(--panel-border);
+  border-radius: 13px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-lg);
+}
+.quick-launch-scroll {
+  max-height: min(360px, 55vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--panel-border) transparent;
+}
+.quick-launch-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 36px;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  color: var(--ink);
+  font-size: 12px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.quick-launch-link:hover, .quick-launch-link:focus-visible { background: var(--chip-hover); }
+.quick-launch-link span:last-child { color: var(--muted); }
+.quick-launch-custom { display: grid; grid-template-columns: minmax(0, 1fr) 30px 30px; align-items: center; gap: 2px; }
+.quick-launch-custom button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+}
+.quick-launch-custom button:hover { color: var(--ink); background: var(--chip-hover); }
+.quick-launch-add {
+  width: 100%;
+  min-height: 38px;
+  margin-top: 5px;
+  border: 0;
+  border-top: 1px solid var(--panel-border);
+  border-radius: 0 0 7px 7px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 650;
+  text-align: left;
+  padding-inline: 10px;
+}
+.quick-launch-add:hover { background: var(--chip-hover); }
+.quick-launch-dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  background: var(--card-bg);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+.quick-launch-dialog::backdrop { background: rgba(0, 0, 0, .65); backdrop-filter: blur(4px); }
+.quick-launch-dialog form { display: grid; gap: 10px; }
+.quick-launch-dialog h2 { font-size: 19px; margin-bottom: 5px; }
+.quick-launch-dialog label { font-size: 12px; font-weight: 650; }
+.quick-launch-dialog input { width: 100%; }
+.quick-launch-error { color: var(--accent-rose); font-size: 12px; }
+.quick-launch-form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.quick-launch-save { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.quick-launch-save:hover { background: var(--accent); filter: brightness(1.1); }
+
+@media (max-width: 640px) {
+  .quick-launch { gap: 6px; padding-block: 12px 0; }
+  .quick-launch-group { flex: 1 1 0; }
+  .quick-launch-trigger { justify-content: center; gap: 5px; min-height: 40px; padding-inline: 6px; font-size: 11px; }
+  .quick-launch-trigger svg { width: 15px; height: 15px; }
+  .quick-launch-trigger .quick-launch-chevron { width: 12px; height: 12px; margin-left: 0; }
+  .quick-launch-group:nth-child(2) .quick-launch-menu { left: 50%; transform: translateX(-50%); }
+  .quick-launch-group:last-child .quick-launch-menu { left: auto; right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-launch-chevron { transition: none !important; }
+}
+
 @media (max-width: 460px) {
   .tabs-toolbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title count" "search search" "filter filter" "actions actions"; gap: 7px; }
   .tabs-toolbar .section-count { margin-inline-end: 2px; }

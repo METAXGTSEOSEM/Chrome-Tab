@@ -895,6 +895,7 @@ if (extApi.storage && extApi.storage.onChanged) {
   await loadOpenTabsViewMode();
   await loadCollapsedGroupIds();
   await loadCategoryOverrides();
+  await loadQuickLinks();
   await migrateAwayFromFolders();
   applyStaticI18n();
   await renderDashboard();

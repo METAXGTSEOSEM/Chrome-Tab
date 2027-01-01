@@ -813,6 +813,7 @@ function tabMatchesSearch(tab, query) {
  */
 function applyStaticI18n() {
   document.documentElement.lang = currentLang;
+  renderQuickLaunch();
   document.getElementById('workspacesToggle').textContent = workspaceCopy().title;
   document.getElementById('undoCleanup').textContent = workspaceCopy().undo;
 
