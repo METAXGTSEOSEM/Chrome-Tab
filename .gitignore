@@ -1,2 +1,5 @@
 dist/tab-home-v*/
+dist/release/
 icons/icon-fox-preview*.svg
+._*
+.DS_Store

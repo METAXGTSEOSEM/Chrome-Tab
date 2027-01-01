@@ -39,7 +39,9 @@ async function updateBadge() {
         !url.startsWith('chrome-extension://') &&
         !url.startsWith('about:') &&
         !url.startsWith('edge://') &&
-        !url.startsWith('brave://')
+        !url.startsWith('brave://') &&
+        !url.startsWith('moz-extension://') &&
+        url !== 'about:newtab'
       );
     }).length;
 
@@ -129,7 +131,9 @@ extApi.contextMenus.onClicked.addListener(async (info, tab) => {
       url.startsWith('chrome-extension://') ||
       url.startsWith('about:') ||
       url.startsWith('edge://') ||
-      url.startsWith('brave://')) {
+      url.startsWith('brave://') ||
+      url.startsWith('moz-extension://') ||
+      url === 'about:newtab') {
     return;
   }
 

@@ -37,27 +37,22 @@ Russian, German, and French.
 
 | Browser | Package | Status |
 | --- | --- | --- |
-| Google Chrome | `tab-home-v1.1.2-chrome-edge.zip` | Supported |
-| Microsoft Edge | `tab-home-v1.1.2-chrome-edge.zip` | Supported |
-| Brave / Chromium browsers | `tab-home-v1.1.2-chrome-edge.zip` | Supported |
-| Mozilla Firefox 109+ | `tab-home-v1.1.2-firefox.zip` | Supported |
+| Google Chrome | `-chrome-edge.zip` | Supported |
+| Microsoft Edge | `-chrome-edge.zip` | Supported |
+| Brave / Chromium browsers | `-chrome-edge.zip` | Supported |
+| Mozilla Firefox 109+ | `-firefox.zip` | Supported |
 
 Chrome, Edge, Brave, and other Chromium browsers use the same package. Firefox uses a separate package because it needs a Firefox-safe manifest.
 
 ## Download
 
-Download the package that matches your browser from the repository:
-
-- [Chrome / Edge package](dist/tab-home-v1.1.2-chrome-edge.zip)
-- [Firefox package](dist/tab-home-v1.1.2-firefox.zip)
-
-Or open the latest GitHub release:
-
-[Chrome-Tab Releases](https://github.com/METAXGTSEOSEM/Chrome-Tab/releases)
+Download the matching `-chrome-edge.zip` or `-firefox.zip` asset from
+[Chrome-Tab Releases](https://github.com/METAXGTSEOSEM/Chrome-Tab/releases).
+Historical ZIPs in `dist/` are not used by the release workflow.
 
 ## Install On Chrome, Edge, Brave, Or Chromium
 
-1. Download `tab-home-v1.1.2-chrome-edge.zip`.
+1. Download the `-chrome-edge.zip` release asset.
 2. Unzip it to a folder you will keep on your computer.
 3. Open your browser's extension page:
    - Chrome: `chrome://extensions`
@@ -74,7 +69,7 @@ Important: keep the unzipped folder in place. If you move or delete that folder,
 
 Temporary local install:
 
-1. Download `tab-home-v1.1.2-firefox.zip`.
+1. Download the `-firefox.zip` release asset.
 2. Unzip it to a folder.
 3. Open `about:debugging#/runtime/this-firefox`.
 4. Click `Load Temporary Add-on`.
@@ -94,6 +89,21 @@ Firefox temporary add-ons are removed when Firefox restarts. For permanent use, 
 - Light and dark themes.
 - Multilingual UI.
 - Pixel-style fox extension icon.
+- Responsive dashboard with airy spacing, multicolour ambient lettering, a double-ring `W` seal, and a layered aurora, light-streak, and film-grain background that respects reduced-motion settings.
+- Local named workspaces: save regular, unpinned tabs from the current window,
+  preview their URLs and reopen them in a new window.
+- Recovery for group closing, duplicate cleanup and bulk closing: confirmation,
+  pinned/private-tab protection, a recovery copy saved before closing, and the
+  latest 10 cleanup batches kept locally.
+
+Open **Workspaces** below Favorites to save, preview, restore or delete a
+workspace, or restore a recent cleanup. **Undo last cleanup** reopens the latest
+batch in a new window. Restoring reopens URLs; it cannot recover unsaved forms,
+login state, tab navigation history, or in-page actions. Pinned tabs, private
+windows and browser-internal pages are excluded. Recovery records contain URLs
+and titles and remain in this browser profile; they are not sent to a server.
+Workspaces are included in config exports; recent cleanup records are not.
+Single-tab closing and duplicate dashboard cleanup retain their existing behavior.
 
 ## Languages
 
@@ -140,15 +150,39 @@ node tools/build-release.mjs
 
 The build script creates:
 
-- `dist/tab-home-v1.1.2/chrome-edge`
-- `dist/tab-home-v1.1.2/firefox`
+- `dist/tab-home-v<version>/chrome-edge`
+- `dist/tab-home-v<version>/firefox`
 
-Create zip packages:
+Build and verify the same ZIP files as CI (requires `zip` and `unzip`,
+available on macOS, Linux, or Windows via WSL):
 
-```powershell
-Compress-Archive -Path dist\tab-home-v1.1.2\chrome-edge\* -DestinationPath dist\tab-home-v1.1.2-chrome-edge.zip
-Compress-Archive -Path dist\tab-home-v1.1.2\firefox\* -DestinationPath dist\tab-home-v1.1.2-firefox.zip
+```bash
+node tools/build-release.mjs --zip
 ```
+
+The verified packages are written to `dist/release/`. Do not commit new ZIPs.
+
+## Release Process
+
+1. Update `manifest.json` to the new `MAJOR.MINOR.PATCH` version and add
+   `RELEASE_NOTES_v<version>.md` with the heading `# tab-home v<version>`.
+2. Run `node tools/build-release.mjs --zip --tag v<version>` (replace
+   `<version>` with the manifest version). Verify and merge the changes.
+3. Push the matching Git tag on that commit when ready to publish.
+
+Pull requests and pushes to `main` build and validate without publishing.
+A version-tag push builds both ZIPs from the tagged commit, verifies their
+contents, and publishes only those CI artifacts. A tag/manifest mismatch,
+missing release notes, or invalid archive stops the release.
+
+## v1.1.3 Update Summary
+
+- Rebuilt spacing and typography for a calmer, airier dashboard on desktop and mobile.
+- Added a layered ambient background with low-saturation aurora colour fields, soft light streaks, film grain, and a vignette behind the existing lettering and double-ring `W` seal.
+- Tuned responsive vertical rhythm so the seal stays visible on shorter laptop viewports, and added reduced-motion support.
+- Refined the toolbar, favorites cards, panels, dialogs, and workspace panel.
+- Added named local workspaces with preview/restore plus confirmation and local recovery for bulk tab cleanup.
+- Split dashboard logic into ordered scripts under `scripts/` and hardened release builds with version checks and archive verification.
 
 ## v1.1.2 Update Summary
 
@@ -179,6 +213,18 @@ Compress-Archive -Path dist\tab-home-v1.1.2\firefox\* -DestinationPath dist\tab-
 - Chrome Extension API / WebExtensions API
 - HTML
 - CSS
+
+## Code Organization
+
+The dashboard uses ordered classic scripts listed in `index.html`. They share
+the same global scope, so their order matters. `scripts/i18n-settings.js`
+contains initialization, translations, and settings; `tabs.js` handles browser
+tabs; `favorites.js` handles favorite storage; `ui-helpers.js` provides visual
+and URL helpers; `categories-config.js` handles categories and import/export;
+`icon-cache.js` manages icon caching; `dashboard.js` renders the dashboard; and
+`workspaces.js` handles saved workspaces and cleanup recovery. The root `app.js`
+registers UI events and starts the application. Update the release file list in
+`tools/build-release.mjs` when adding a script.
 
 ## Community
 
