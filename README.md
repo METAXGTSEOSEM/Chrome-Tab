@@ -1,235 +1,120 @@
 # tab-home
 
-A personal new-tab dashboard for favorites, open tabs, and browser workflow cleanup.
+**Your tabs, in order.** A new-tab workspace for favorites, open tabs, and the tasks you want to resume later.
 
-`tab-home` replaces the default new tab page with a focused dashboard. It keeps long-term favorites on the left, groups currently open tabs by category or domain, and lets you export/import your local configuration.
+把常用网站、当前标签页和待继续的任务放在同一个新标签页中；整理标签时，批量关闭也有本地恢复记录。
 
-## Interface Preview
+[![Latest release](https://img.shields.io/github/v/release/METAXGTSEOSEM/Chrome-Tab?label=release)](https://github.com/METAXGTSEOSEM/Chrome-Tab/releases/latest)
+[![Build and release](https://github.com/METAXGTSEOSEM/Chrome-Tab/actions/workflows/release.yml/badge.svg)](https://github.com/METAXGTSEOSEM/Chrome-Tab/actions/workflows/release.yml)
 
-### Dashboard
+[Screenshots](#screenshots) · [Features](#features) · [Install](#install) · [How it works](#how-it-works) · [Build](#build-from-source)
 
-Favorites and open tabs in one place, with category-based grouping.
+## Screenshots
 
-![tab-home dashboard with favorites and grouped browser tabs](assets/ui-1.svg)
+These screenshots show the **v1.1.3 interface with demo tabs and favorites**. They do not contain a personal browser profile.
 
-<details>
-<summary><strong>Category settings and configuration backup</strong></summary>
+### Dashboard · dark and light
 
-Assign websites to categories and export or import your local configuration.
+| Dark | Light |
+| --- | --- |
+| ![Dark dashboard with favorites, pinned tabs and category groups](assets/dashboard-dark.png) | ![Light dashboard with the same tab and favorites layout](assets/dashboard-light.png) |
 
-![Category settings with configuration export and import controls](assets/ui-2.svg)
+### Group tabs by domain
 
-</details>
+![Domain view showing pinned tabs and GitHub tabs grouped together](assets/domain-view.png)
 
-<details>
-<summary><strong>Multilingual interface</strong></summary>
+### Save a workspace and preview its links
 
-Language options include Chinese, English, Spanish, Korean, Japanese,
-Russian, German, and French.
+![Workspaces dialog with saved workspaces, recent cleanups and a link preview](assets/workspaces-preview.png)
 
-![Overview of supported languages and multilingual category settings](assets/ui-3.svg)
+### Confirm before bulk cleanup
 
-</details>
+![Bulk cleanup confirmation showing the tab count, window count and pinned-tab protection](assets/cleanup-confirm.png)
 
-*Illustrative interface previews. Refer to the installed extension for the current UI.*
+### Narrow window
 
-## Browser Support
-
-| Browser | Package | Status |
-| --- | --- | --- |
-| Google Chrome | `-chrome-edge.zip` | Supported |
-| Microsoft Edge | `-chrome-edge.zip` | Supported |
-| Brave / Chromium browsers | `-chrome-edge.zip` | Supported |
-| Mozilla Firefox 109+ | `-firefox.zip` | Supported |
-
-Chrome, Edge, Brave, and other Chromium browsers use the same package. Firefox uses a separate package because it needs a Firefox-safe manifest.
-
-## Download
-
-Download the matching `-chrome-edge.zip` or `-firefox.zip` asset from
-[Chrome-Tab Releases](https://github.com/METAXGTSEOSEM/Chrome-Tab/releases).
-Historical ZIPs in `dist/` are not used by the release workflow.
-
-## Install On Chrome, Edge, Brave, Or Chromium
-
-1. Download the `-chrome-edge.zip` release asset.
-2. Unzip it to a folder you will keep on your computer.
-3. Open your browser's extension page:
-   - Chrome: `chrome://extensions`
-   - Edge: `edge://extensions`
-   - Brave: `brave://extensions`
-4. Turn on `Developer mode`.
-5. Click `Load unpacked`.
-6. Select the unzipped extension folder.
-7. Open a new tab. `tab-home` should now replace the default new-tab page.
-
-Important: keep the unzipped folder in place. If you move or delete that folder, the browser cannot load the extension.
-
-## Install On Firefox
-
-Temporary local install:
-
-1. Download the `-firefox.zip` release asset.
-2. Unzip it to a folder.
-3. Open `about:debugging#/runtime/this-firefox`.
-4. Click `Load Temporary Add-on`.
-5. Select the unzipped folder's `manifest.json`.
-6. Open a new tab.
-
-Firefox temporary add-ons are removed when Firefox restarts. For permanent use, the Firefox package needs to be signed through Mozilla Add-ons.
+<img src="assets/mobile-dark.png" width="390" alt="Responsive dark dashboard in a narrow browser window">
 
 ## Features
 
-- Favorites panel for long-term websites and tools.
-- Open-tab grouping by smart category or by domain.
-- Built-in categories for AI tools, development, docs and work, search and research, social, media, shopping, finance, local files, and other tabs.
-- Manual category override per website/domain.
-- Tab search and collapsible tab groups.
-- Configuration import/export for favorites, language, theme, view mode, collapsed groups, and category overrides.
-- Light and dark themes.
-- Multilingual UI.
-- Pixel-style fox extension icon.
-- Responsive dashboard with airy spacing, multicolour ambient lettering, a double-ring `W` seal, and a layered aurora, light-streak, and film-grain background that respects reduced-motion settings.
-- Local named workspaces: save regular, unpinned tabs from the current window,
-  preview their URLs and reopen them in a new window.
-- Recovery for group closing, duplicate cleanup and bulk closing: confirmation,
-  pinned/private-tab protection, a recovery copy saved before closing, and the
-  latest 10 cleanup batches kept locally.
+| Area | What it does |
+| --- | --- |
+| **Favorites** | Keep frequently used sites on the new tab page. Add them directly or star an open tab; use custom logos when needed. |
+| **Open tabs** | Separate pinned tabs, group the rest by category or domain, search by title/URL, and collapse groups. |
+| **Categories** | Automatically organize common sites and set a manual category for a domain when auto-detection is not enough. |
+| **Workspaces** | Name and save eligible tabs from the current window, preview their links, then reopen them in a **new** window. |
+| **Safer bulk cleanup** | Confirm the scope before group/bulk closing, save a recovery copy first, and reopen one of the latest 10 cleanup batches. |
+| **Personalization** | Switch between dark/light themes and eight interface languages; import or export your configuration. |
 
-Open **Workspaces** below Favorites to save, preview, restore or delete a
-workspace, or restore a recent cleanup. **Undo last cleanup** reopens the latest
-batch in a new window. Restoring reopens URLs; it cannot recover unsaved forms,
-login state, tab navigation history, or in-page actions. Pinned tabs, private
-windows and browser-internal pages are excluded. Recovery records contain URLs
-and titles and remain in this browser profile; they are not sent to a server.
-Workspaces are included in config exports; recent cleanup records are not.
-Single-tab closing and duplicate dashboard cleanup retain their existing behavior.
+The ambient lettering, double-ring seal, aurora color fields and subtle grain form the current visual design. Reduced-motion preferences are respected.
+
+## Install
+
+Download the latest matching ZIP from [GitHub Releases](https://github.com/METAXGTSEOSEM/Chrome-Tab/releases/latest).
+
+| Browser | Release asset | Installation |
+| --- | --- | --- |
+| Chrome, Edge, Brave and other Chromium browsers | `tab-home-v<version>-chrome-edge.zip` | Load the unpacked folder |
+| Firefox 109+ | `tab-home-v<version>-firefox.zip` | Load temporarily for local testing; permanent distribution requires a signed add-on |
+
+### Chrome / Edge / Brave
+
+1. Download and unzip the `chrome-edge` asset to a folder you will keep.
+2. Open `chrome://extensions`, `edge://extensions` or `brave://extensions`.
+3. Enable **Developer mode**, choose **Load unpacked**, and select the folder containing `manifest.json`.
+4. Open a new tab. Keep the unpacked folder in place while the extension is installed.
+
+### Firefox
+
+1. Download and unzip the `firefox` asset.
+2. Open `about:debugging#/runtime/this-firefox` and select **Load Temporary Add-on**.
+3. Choose `manifest.json` inside the unzipped folder and open a new tab.
+
+Temporary add-ons do not persist across Firefox restarts. The GitHub ZIP is a local testing package, not a signed Firefox store installation.
+
+## How it works
+
+### Pick up a task later
+
+Open **Workspaces** beneath Favorites, name the current window, and save it. The panel lets you preview saved URLs before opening them in a new window. Saving a workspace does **not** close your current tabs.
+
+### Clean up without losing the links
+
+Bulk and group-close actions show the number of eligible tabs and windows before closing. A recovery record is written to local storage **before** any tabs are removed; if that write fails, the bulk close does not proceed. Use **Undo last cleanup** or **Workspaces → Recent cleanups** to reopen the links in a new window.
+
+Pinned tabs, private-window tabs and browser-internal pages are excluded from workspace saves and recoverable bulk cleanup. Recovery reopens URLs; it does not reconstruct unsaved forms, page state or tab history. Single-tab closing keeps its existing behavior and is not part of this bulk-recovery flow.
+
+### Back up your setup
+
+Use **Import/export** in the toolbar. The JSON export includes favorites, saved workspaces, language, theme, tab view, collapsed groups and manual category overrides. Recent cleanup records are **not** included. Import replaces the corresponding local settings after confirmation, so export your current setup first.
+
+Favorites, workspaces and recovery records live in the browser profile's extension storage. There is no account or cloud sync. Site icons may be loaded from the sites themselves or a favicon fallback service.
 
 ## Languages
 
-Supported languages:
+English, 简体中文, Español, 한국어, 日本語, Русский, Deutsch and Français.
 
-| Language | Code |
-| --- | --- |
-| Chinese | `zh` |
-| English | `en` |
-| Spanish | `es` |
-| Korean | `ko` |
-| Japanese | `ja` |
-| Russian | `ru` |
-| German | `de` |
-| French | `fr` |
+## Build from source
 
-## Configuration Backup
-Before importing a configuration file, export your current settings as a backup.
-
-Use `Import/export` in the top-right toolbar, or open the category settings panel.
-
-Export includes:
-
-- favorites
-- language
-- theme
-- open-tab view mode
-- collapsed groups
-- manual category overrides
-
-Import replaces those local extension settings after confirmation.
-
-## Build From Source
-
-Requirements:
-
-- Node.js 18+
-
-Build release folders:
-
-```bash
-node tools/build-release.mjs
-```
-
-The build script creates:
-
-- `dist/tab-home-v<version>/chrome-edge`
-- `dist/tab-home-v<version>/firefox`
-
-Build and verify the same ZIP files as CI (requires `zip` and `unzip`,
-available on macOS, Linux, or Windows via WSL):
+Requires Node.js 18+, `zip` and `unzip` for release archives.
 
 ```bash
 node tools/build-release.mjs --zip
 ```
 
-The verified packages are written to `dist/release/`. Do not commit new ZIPs.
+The script validates both browser manifests and archives, then writes the Chrome/Edge and Firefox ZIPs to `dist/release/`. To create unpacked development folders instead, run `node tools/build-release.mjs`; they appear under `dist/tab-home-v<version>/`.
 
-## Release Process
+The dashboard uses plain HTML, CSS and ordered JavaScript files under `scripts/`. `index.html` sets their load order; `app.js` wires up interactions. If you add a runtime file, also add it to `tools/build-release.mjs` so it is included in both packages.
 
-1. Update `manifest.json` to the new `MAJOR.MINOR.PATCH` version and add
-   `RELEASE_NOTES_v<version>.md` with the heading `# tab-home v<version>`.
-2. Run `node tools/build-release.mjs --zip --tag v<version>` (replace
-   `<version>` with the manifest version). Verify and merge the changes.
-3. Push the matching Git tag on that commit when ready to publish.
+## Credits
 
-Pull requests and pushes to `main` build and validate without publishing.
-A version-tag push builds both ZIPs from the tagged commit, verifies their
-contents, and publishes only those CI artifacts. A tag/manifest mismatch,
-missing release notes, or invalid archive stops the release.
+tab-home by [WolfyXBT](https://x.com/wolfyxbt), forked from [tab-out](https://github.com/zarazhangrui/tab-out) by [Zara](https://x.com/zarazhangrui).
 
-## v1.1.3 Update Summary
+## Star History
 
-- Rebuilt spacing and typography for a calmer, airier dashboard on desktop and mobile.
-- Added a layered ambient background with low-saturation aurora colour fields, soft light streaks, film grain, and a vignette behind the existing lettering and double-ring `W` seal.
-- Tuned responsive vertical rhythm so the seal stays visible on shorter laptop viewports, and added reduced-motion support.
-- Refined the toolbar, favorites cards, panels, dialogs, and workspace panel.
-- Added named local workspaces with preview/restore plus confirmation and local recovery for bulk tab cleanup.
-- Split dashboard logic into ordered scripts under `scripts/` and hardened release builds with version checks and archive verification.
-
-## v1.1.2 Update Summary
-
-- Improved favorite icon sharpness.
-- Added higher-resolution favicon fallback sources.
-- Automatically refreshes previously cached low-resolution favorite icons.
-- Changed favorite icon rendering from crop-fill to contain-fit to avoid scaling artifacts.
-
-## v1.1.1 Update Summary
-
-- Fixed unstable category dropdown behavior inside tab rows.
-- Kept tab-row actions visible while the category select is focused.
-- Delayed category regrouping until after selection completes, preventing flicker.
-
-## v1.1.0 Update Summary
-
-- Added cross-browser support for Chrome, Edge, Chromium browsers, and Firefox.
-- Added separate Chrome/Edge and Firefox release packages.
-- Added smart category grouping, category/domain view switching, tab search, collapsible groups, and manual category overrides.
-- Added configuration import/export.
-- Added eight UI languages.
-- Replaced the extension icon with a pixel-style fox.
-- Replaced README screenshots.
-
-## Tech Stack
-
-- JavaScript
-- Chrome Extension API / WebExtensions API
-- HTML
-- CSS
-
-## Code Organization
-
-The dashboard uses ordered classic scripts listed in `index.html`. They share
-the same global scope, so their order matters. `scripts/i18n-settings.js`
-contains initialization, translations, and settings; `tabs.js` handles browser
-tabs; `favorites.js` handles favorite storage; `ui-helpers.js` provides visual
-and URL helpers; `categories-config.js` handles categories and import/export;
-`icon-cache.js` manages icon caching; `dashboard.js` renders the dashboard; and
-`workspaces.js` handles saved workspaces and cleanup recovery. The root `app.js`
-registers UI events and starts the application. Update the release file list in
-`tools/build-release.mjs` when adding a script.
-
-## Community
-
-[LINUX DO](https://linux.do)
-
-## License
-
-MIT
+<a href="https://www.star-history.com/#METAXGTSEOSEM/Chrome-Tab&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=METAXGTSEOSEM/Chrome-Tab&amp;type=Date&amp;theme=dark">
+    <img alt="Star History trend for METAXGTSEOSEM/Chrome-Tab" src="https://api.star-history.com/svg?repos=METAXGTSEOSEM/Chrome-Tab&amp;type=Date">
+  </picture>
+</a>

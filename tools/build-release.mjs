@@ -32,7 +32,6 @@ const releaseName = `tab-home-${tag}`;
 const releaseRoot = path.join(root, 'dist', releaseName);
 
 const sharedFiles = [
-  'README.md',
   'index.html',
   'app.js',
   'scripts/i18n-settings.js',
@@ -49,9 +48,6 @@ const sharedFiles = [
   'icons/icon16.png',
   'icons/icon48.png',
   'icons/icon128.png',
-  'assets/ui-1.svg',
-  'assets/ui-2.svg',
-  'assets/ui-3.svg',
 ];
 
 function copyFileToPackage(file, targetDir) {
