@@ -44,7 +44,6 @@ const sharedFiles = [
   'scripts/workspaces.js',
   'style.css',
   'background.js',
-  'icons/icon.svg',
   'icons/icon16.png',
   'icons/icon48.png',
   'icons/icon128.png',
