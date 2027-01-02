@@ -304,7 +304,7 @@ function renderQuickLaunch() {
       </div>
     </details>`).join('');
   navigation.innerHTML = builtInGroups + personalGroups
-    + `<button type="button" class="quick-launch-new" data-quick-action="add-category" aria-label="${addCategory}" title="${addCategory}">+</button>`;
+    + `<button type="button" class="quick-launch-new" data-quick-action="add-category" aria-label="${addCategory}" title="${addCategory}"><span aria-hidden="true">+</span><span>${addCategory}</span></button>`;
 }
 
 const quickLaunchNavigation = document.getElementById('quickLaunch');

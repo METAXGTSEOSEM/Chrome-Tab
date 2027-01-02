@@ -294,10 +294,14 @@
 <dialog id="quickLaunchDialog" class="quick-launch-dialog" aria-labelledby="quickLaunchDialogTitle">
   <form id="quickLaunchForm">
     <h2 id="quickLaunchDialogTitle">Add custom link</h2>
-    <label for="quickLaunchName" id="quickLaunchNameLabel">Name</label>
-    <input id="quickLaunchName" class="favorites-form-input" maxlength="50" required autocomplete="off">
-    <label for="quickLaunchUrl" id="quickLaunchUrlLabel">URL</label>
-    <input id="quickLaunchUrl" class="favorites-form-input" type="url" maxlength="2048" placeholder="https://..." required autocomplete="url">
+    <div class="quick-launch-field">
+      <label for="quickLaunchName" id="quickLaunchNameLabel">Name</label>
+      <input id="quickLaunchName" class="favorites-form-input" maxlength="50" required autocomplete="off">
+    </div>
+    <div class="quick-launch-field">
+      <label for="quickLaunchUrl" id="quickLaunchUrlLabel">URL</label>
+      <input id="quickLaunchUrl" class="favorites-form-input" type="url" maxlength="2048" placeholder="https://..." required autocomplete="url">
+    </div>
     <p id="quickLaunchError" class="quick-launch-error" role="alert" hidden></p>
     <div class="quick-launch-form-actions">
       <button type="button" class="action-btn" id="quickLaunchCancel">Cancel</button>
@@ -308,8 +312,10 @@
 <dialog id="quickLaunchCategoryDialog" class="quick-launch-dialog" aria-labelledby="quickLaunchCategoryTitle">
   <form id="quickLaunchCategoryForm">
     <h2 id="quickLaunchCategoryTitle">Add category</h2>
-    <label for="quickLaunchCategoryName" id="quickLaunchCategoryNameLabel">Name</label>
-    <input id="quickLaunchCategoryName" class="favorites-form-input" maxlength="50" required autocomplete="off">
+    <div class="quick-launch-field">
+      <label for="quickLaunchCategoryName" id="quickLaunchCategoryNameLabel">Name</label>
+      <input id="quickLaunchCategoryName" class="favorites-form-input" maxlength="50" required autocomplete="off">
+    </div>
     <p id="quickLaunchCategoryError" class="quick-launch-error" role="alert" hidden></p>
     <div class="quick-launch-form-actions">
       <button type="button" class="action-btn" id="quickLaunchCategoryCancel">Cancel</button>
