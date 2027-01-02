@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "tab-home",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "description": "tab-home - personal new tab dashboard with smart categories, favorites, multilingual UI, and config import/export.",
   "permissions": ["tabs", "activeTab", "storage", "contextMenus", "favicon"],
   "host_permissions": ["<all_urls>"],

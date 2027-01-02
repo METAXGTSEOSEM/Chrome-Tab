@@ -48,6 +48,11 @@ const sharedFiles = [
   'icons/icon16.png',
   'icons/icon48.png',
   'icons/icon128.png',
+  'icons/quick-launch/SOURCES.md',
+  ...fs.readdirSync(path.join(root, 'icons/quick-launch'))
+    .filter(file => /^[a-z0-9]+\.png$/.test(file))
+    .sort()
+    .map(file => `icons/quick-launch/${file}`),
 ];
 
 function copyFileToPackage(file, targetDir) {

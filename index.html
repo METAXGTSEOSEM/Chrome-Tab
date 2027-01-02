@@ -305,6 +305,18 @@
     </div>
   </form>
 </dialog>
+<dialog id="quickLaunchCategoryDialog" class="quick-launch-dialog" aria-labelledby="quickLaunchCategoryTitle">
+  <form id="quickLaunchCategoryForm">
+    <h2 id="quickLaunchCategoryTitle">Add category</h2>
+    <label for="quickLaunchCategoryName" id="quickLaunchCategoryNameLabel">Name</label>
+    <input id="quickLaunchCategoryName" class="favorites-form-input" maxlength="50" required autocomplete="off">
+    <p id="quickLaunchCategoryError" class="quick-launch-error" role="alert" hidden></p>
+    <div class="quick-launch-form-actions">
+      <button type="button" class="action-btn" id="quickLaunchCategoryCancel">Cancel</button>
+      <button type="submit" class="action-btn quick-launch-save" id="quickLaunchCategorySave">Save</button>
+    </div>
+  </form>
+</dialog>
 <script src="scripts/i18n-settings.js"></script>
 <script src="scripts/tabs.js"></script>
 <script src="scripts/favorites.js"></script>
